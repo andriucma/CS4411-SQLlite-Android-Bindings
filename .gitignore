@@ -2,5 +2,6 @@
 .idea/
 *.iml
 local.properties
+tmdb_key.txt
 build/
 .DS_Store
