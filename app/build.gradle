@@ -1,3 +1,4 @@
+
 plugins {
     id 'com.android.application'
 }
@@ -12,10 +13,59 @@ android {
         targetSdk 36
         versionCode 1
         versionName '0.1'
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    androidTestImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+}
+
+abstract class GenerateDatabaseAsset extends DefaultTask {
+
+    @InputFile
+    abstract RegularFileProperty getSourceDatabase()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @TaskAction
+    void generate() {
+        File output = outputDirectory.get().asFile
+        output.mkdirs()
+
+        java.nio.file.Files.copy(
+                sourceDatabase.get().asFile.toPath(),
+                new File(output, "medialist.db").toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+        )
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+
+        def generateDatabase = tasks.register(
+                "generate${variant.name.capitalize()}DatabaseAsset",
+                GenerateDatabaseAsset
+        ) {
+            sourceDatabase.set(
+                    rootProject.layout.projectDirectory
+                            .file("database/medialist.db")
+            )
+        }
+
+        variant.sources.assets.addGeneratedSourceDirectory(
+                generateDatabase,
+                { task -> task.outputDirectory }
+        )
     }
 }
