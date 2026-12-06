@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Concurrent access and observed values.}
+\label{tab:concurrency}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Probe & Mode & Latency (ms) & Precommit & Value & Final \\
+\midrule
+Exclusive reader & DELETE & 848.287 $\pm$ 2.666 & 0/3 & 1 & 1 \\
+Exclusive reader & WAL & 0.044 $\pm$ 0.004 & 3/3 & 0 & 1 \\
+Non-exclusive reader & DELETE & 0.056 $\pm$ 0.015 & 3/3 & 0 & 1 \\
+Non-exclusive reader & WAL & 0.051 $\pm$ 0.002 & 3/3 & 0 & 1 \\
+Competing writer & DELETE & 852.039 $\pm$ 0.635 & 0/3 & 2 & 2 \\
+Competing writer & WAL & 850.808 $\pm$ 2.617 & 0/3 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Mean $\pm$ sample SD; $n=3$. Precommit counts probes completing before the writer began committing; Value is the value observed by the probe (after its own update for competing writers).\par}
+\end{table}

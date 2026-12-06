@@ -1,0 +1,6 @@
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report/fig03_concurrency.pdf}
+\caption{Probe latency while the first writer held a transaction open for a target of 750\,ms. WAL readers could finish during an exclusive write. Competing writers waited in both modes. Table~\ref{tab:concurrency} reports completion relative to the start of commit and the values observed. Filled markers show means, open markers show trials, and whiskers show $\pm$1 sample SD ($n=3$).}
+\label{fig:concurrency}
+\end{figure}
