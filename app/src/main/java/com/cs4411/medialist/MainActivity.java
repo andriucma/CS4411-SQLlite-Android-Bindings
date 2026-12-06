@@ -11,6 +11,8 @@ import android.database.sqlite.SQLiteConstraintException;
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.LruCache;
 import android.view.ContextThemeWrapper;
 import android.view.Gravity;
@@ -71,6 +73,9 @@ public final class MainActivity extends Activity {
     private LinearLayout browseScreen;
     private GridView browseGrid;
     private TextView browseCount;
+    private TextView browseNoResults;
+    private EditText browseSearch;
+    private View browseSearchClear;
     private View watchlistScreen;
     private ListView watchlistFilms;
     private LinearLayout watchlistStatus;
@@ -85,6 +90,10 @@ public final class MainActivity extends Activity {
     private SharedPreferences session;
     private HomeSelection homeSelection;
     private List<Movie> browseMovies;
+    private List<Movie> searchResults;
+    private List<Movie> shownBrowseMovies;
+    private String browseQuery = "";
+    private int searchGeneration;
     private HorizontalScrollView popularRail;
     private HorizontalScrollView genreRail;
     private int homeGeneration;
@@ -129,8 +138,13 @@ public final class MainActivity extends Activity {
         watchlistFilms = findViewById(R.id.watchlist_films);
         watchlistFilms.setItemsCanFocus(true);
         watchlistStatus = findViewById(R.id.watchlist_status);
-        browseGrid.setOnItemClickListener((parent, view, position, id) ->
-                openMovie((Movie) parent.getItemAtPosition(position)));
+        browseNoResults = findViewById(R.id.browse_no_results);
+        browseSearch = findViewById(R.id.browse_search);
+        browseSearchClear = findViewById(R.id.browse_search_clear);
+        browseGrid.setOnItemClickListener((parent, view, position, id) -> {
+            hideKeyboard();
+            openMovie((Movie) parent.getItemAtPosition(position));
+        });
         back = findViewById(R.id.back);
         brandLockup = findViewById(R.id.brand_lockup);
         profileShortcut = findViewById(R.id.open_profile);
@@ -148,6 +162,7 @@ public final class MainActivity extends Activity {
             selectedTab = Destination.valueOf(state.getString("tab", Destination.HOME.name()));
             browsePosition = state.getInt("browse_position");
             browseOffset = state.getInt("browse_offset");
+            browseQuery = state.getString("browse_query", "");
             if (homeSelection != null) {
                 featuredPage = state.getInt("featured_page");
                 homeScrollPosition = state.getInt("home_scroll");
@@ -160,6 +175,7 @@ public final class MainActivity extends Activity {
             String authMode = state.getString("auth_mode");
             auth = authMode == null || accountId != GUEST ? null : Auth.valueOf(authMode);
         }
+        setupBrowseSearch();
         Destination requested = ScrimNavigation.mainDestination(getIntent());
         if (state == null && requested != null && !signInForMedia) {
             selectedTab = requested;
@@ -215,6 +231,7 @@ public final class MainActivity extends Activity {
         outState.putString("tab", selectedTab.name());
         outState.putInt("browse_position", browsePosition);
         outState.putInt("browse_offset", browseOffset);
+        outState.putString("browse_query", browseQuery);
         outState.putInt("featured_page", featuredPage);
         outState.putInt("home_scroll", homeScrollPosition);
         outState.putInt("home_rail", homeRailOffset);
@@ -461,14 +478,86 @@ public final class MainActivity extends Activity {
             showPanel(R.drawable.ic_film, R.string.browse_films, R.string.browse_empty, 0, null);
             return;
         }
-        if (browseGrid.getAdapter() == null) {
-            browseGrid.setAdapter(new MovieAdapter(browseMovies, R.layout.movie_card, this::bindMovieCard));
-        }
-        int count = browseMovies.size();
-        browseCount.setText(getResources().getQuantityString(R.plurals.film_count, count, count));
         scroll.setVisibility(View.GONE);
         browseScreen.setVisibility(View.VISIBLE);
-        browseGrid.setSelectionFromTop(Math.min(browsePosition, count - 1), browseOffset);
+        if (!browseQuery.isEmpty() && searchResults == null) {
+            runSearch();
+        }
+        showBrowseMovies();
+    }
+
+    private void setupBrowseSearch() {
+        browseSearch.setText(browseQuery);
+        browseSearchClear.setVisibility(browseQuery.isEmpty() ? View.GONE : View.VISIBLE);
+        browseSearchClear.setOnClickListener(view -> browseSearch.setText(""));
+        browseSearch.setOnEditorActionListener((view, action, event) -> {
+            hideKeyboard();
+            return true;
+        });
+        browseSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                browseSearchClear.setVisibility(text.length() == 0 ? View.GONE : View.VISIBLE);
+                String query = text.toString().trim();
+                if (query.equals(browseQuery)) {
+                    return;
+                }
+                browseQuery = query;
+                browsePosition = 0;
+                browseOffset = 0;
+                searchResults = null;
+                if (query.isEmpty()) {
+                    searchGeneration++;
+                    showBrowseMovies();
+                } else {
+                    runSearch();
+                }
+            }
+        });
+    }
+
+    /** Searches for browseQuery in the background; only the latest search is shown. */
+    private void runSearch() {
+        int generation = ++searchGeneration;
+        String query = browseQuery;
+        screenTasks.run(() -> catalog.search(query), movies -> showSearchResults(generation, movies),
+                () -> showSearchResults(generation, new ArrayList<>()));
+    }
+
+    private void showSearchResults(int generation, List<Movie> movies) {
+        if (generation != searchGeneration) {
+            return;
+        }
+        searchResults = movies;
+        if (browseScreen.getVisibility() == View.VISIBLE) {
+            showBrowseMovies();
+        }
+    }
+
+    /** Fills the grid with the search results, or the whole catalog when the search box is empty. */
+    private void showBrowseMovies() {
+        List<Movie> movies = browseQuery.isEmpty() ? browseMovies : searchResults;
+        if (movies == null) {
+            return; // A search is running; keep the current films until it finishes.
+        }
+        if (movies != shownBrowseMovies) {
+            shownBrowseMovies = movies;
+            browseGrid.setAdapter(new MovieAdapter(movies, R.layout.movie_card, this::bindMovieCard));
+        }
+        int count = movies.size();
+        browseCount.setText(getResources().getQuantityString(R.plurals.film_count, count, count));
+        browseNoResults.setText(getString(R.string.search_empty, browseQuery));
+        browseNoResults.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
+        browseGrid.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+        if (count > 0) {
+            browseGrid.setSelectionFromTop(Math.min(browsePosition, count - 1), browseOffset);
+        }
     }
 
     private void rememberBrowsePosition() {

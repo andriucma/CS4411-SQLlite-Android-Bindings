@@ -23,6 +23,9 @@
         <item quantity="one">%,d film</item>
         <item quantity="other">%,d films</item>
     </plurals>
+    <string name="search_hint">Search films by title</string>
+    <string name="clear_search">Clear search</string>
+    <string name="search_empty">No films match “%1$s”.</string>
     <string name="film_details">Film details</string>
     <string name="about_film">Synopsis</string>
     <string name="unknown_year">Release year unavailable</string>

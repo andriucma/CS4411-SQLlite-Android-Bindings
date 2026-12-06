@@ -87,6 +87,31 @@ final class MovieCatalog {
         return readMovies("ORDER BY popularity DESC, id", null);
     }
 
+    /**
+     * Finds movies whose title contains every word of the text, in any order.
+     * Titles that start with the text come first, then the most popular.
+     */
+    List<Movie> search(String text) {
+        String trimmed = text.trim();
+        if (trimmed.isEmpty()) {
+            return allMovies();
+        }
+        StringBuilder query = new StringBuilder("WHERE 1");
+        List<String> args = new ArrayList<>();
+        for (String word : trimmed.split("\\s+")) {
+            query.append(" AND title LIKE ? ESCAPE '\\'");
+            args.add("%" + escapeLike(word) + "%");
+        }
+        query.append(" ORDER BY title LIKE ? ESCAPE '\\' DESC, popularity DESC, id");
+        args.add(escapeLike(trimmed) + "%");
+        return readMovies(query.toString(), args.toArray(new String[0]));
+    }
+
+    /** Makes %, _ and \ match themselves in a LIKE pattern that uses ESCAPE '\'. */
+    private static String escapeLike(String text) {
+        return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
     Movie rollMovie(long accountId, int currentYear, List<Long> recentIds) {
         String query = "WHERE has_poster = 1 AND (release_year IS NULL OR release_year <= ?) "
                 + "AND NOT EXISTS (SELECT 1 FROM watchlist WHERE account_id = ? "
