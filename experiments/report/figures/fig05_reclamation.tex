@@ -1,0 +1,6 @@
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report/fig05_reclamation.pdf}
+\caption{File space with 4\,KiB pages and 100,000 initial rows. Deleting half the rows moved pages onto the freelist without shrinking the file. VACUUM reclaimed space and emptied the freelist. Each segment is page count times page size. Space outside the freelist includes metadata and unused space within pages.}
+\label{fig:reclamation}
+\end{figure}

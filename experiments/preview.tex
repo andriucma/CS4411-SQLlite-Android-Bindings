@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=3.17cm,vmargin=2.25cm]{geometry}
+\usepackage{graphicx,booktabs,fancyhdr,caption}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup[figure]{font=small}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CS4411\enspace\textbar\enspace Databases II}
+\fancyhead[R]{\small Western University}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+
+\begin{document}
+\section*{SQLite insert performance}
+\input{report/figures/fig01_transactions}
+\input{report/figures/fig02_journaling}
+\input{report/tables/table01_transactions}
+\input{report/tables/table02_journaling}
+
+\clearpage
+\section*{Concurrent access and isolation}
+\input{report/figures/fig03_concurrency}
+\input{report/tables/table03_concurrency}
+
+\clearpage
+\section*{Storage footprint and page allocation}
+\input{report/figures/fig04_storage}
+\input{report/figures/page_allocation}
+\input{report/tables/table04_storage}
+
+\clearpage
+\section*{Space reclamation and VACUUM}
+\input{report/figures/fig05_reclamation}
+\input{report/figures/vacuum_runtime}
+\end{document}
