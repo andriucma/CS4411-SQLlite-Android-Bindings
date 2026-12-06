@@ -30,6 +30,7 @@ public final class DiceActivity extends Activity {
     private static final long NO_PICK = -1;
 
     private record Pick(Movie movie, Bitmap poster, List<String> genres, boolean saved, boolean watched) {}
+    private record PendingSave(long movieId, boolean markWatched) {}
 
     private final ScreenTasks screenTasks = new ScreenTasks(this);
     private final ArrayDeque<Long> recentIds = new ArrayDeque<>();
@@ -46,7 +47,7 @@ public final class DiceActivity extends Activity {
     private TextView movieMetadata;
     private TextView synopsis;
     private long accountId;
-    private long pendingSaveId = NO_PICK;
+    private PendingSave pendingSave;
     private boolean saveAfterRestore;
     private Pick activePick;
     private boolean saved;
@@ -79,8 +80,8 @@ public final class DiceActivity extends Activity {
         }
         ScrimNavigation.setupStandaloneTab(this, Destination.DICE);
         rollButton.setOnClickListener(view -> rollMovie());
-        addButton.setOnClickListener(view -> addToWatchlist());
-        watchedButton.setOnClickListener(view -> markWatched());
+        addButton.setOnClickListener(view -> requestWatchlistSave(false));
+        watchedButton.setOnClickListener(view -> requestWatchlistSave(true));
         applyWindowInsets();
 
         screenTasks.run(catalog::reelPosters, reel::setPosters, () -> {});
@@ -92,9 +93,14 @@ public final class DiceActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putLong("pick", activePick == null ? NO_PICK : activePick.movie().id());
-        outState.putLong("pending_save", pendingSaveId);
-        outState.putBoolean("watched", watched);
+        if (pendingSave != null) {
+            outState.putLong("pending_save", pendingSave.movieId());
+            outState.putBoolean("pending_mark_watched", pendingSave.markWatched());
+            outState.putBoolean("save_after_restore", saveAfterRestore);
+        }
+        long movieId = activePick != null ? activePick.movie().id()
+                : outState.getLong("pending_save", NO_PICK);
+        outState.putLong("pick", movieId);
         long[] ids = new long[recentIds.size()];
         int index = 0;
         for (long id : recentIds) {
@@ -131,7 +137,11 @@ public final class DiceActivity extends Activity {
                 rememberRoll(id);
             }
         }
-        pendingSaveId = state.getLong("pending_save", NO_PICK);
+        long pendingMovieId = state.getLong("pending_save", NO_PICK);
+        if (pendingMovieId != NO_PICK) {
+            pendingSave = new PendingSave(pendingMovieId, state.getBoolean("pending_mark_watched"));
+            saveAfterRestore = state.getBoolean("save_after_restore");
+        }
         long id = state.getLong("pick", NO_PICK);
         if (id == NO_PICK) {
             return;
@@ -139,24 +149,22 @@ public final class DiceActivity extends Activity {
         busy = true;
         updateButtons();
         long account = accountId;
-        boolean guestWatched = state.getBoolean("watched");
-        screenTasks.run(() -> makePick(catalog.movie(id), account, guestWatched),
+        screenTasks.run(() -> makePick(catalog.movie(id), account),
                 restored -> {
                     busy = false;
                     if (restored != null) {
                         reel.restorePoster(restored.poster());
                         showPick(restored, false);
-                        if (saveAfterRestore) {
-                            saveAfterRestore = false;
-                            finishPendingSave();
-                        }
+                    }
+                    if (restored == null || saveAfterRestore) {
+                        finishPendingSave();
                     }
                     updateButtons();
                 }, this::showLoadError);
     }
 
     private void rollMovie() {
-        if (busy) {
+        if (busy || pendingSave != null) {
             return;
         }
         busy = true;
@@ -172,7 +180,7 @@ public final class DiceActivity extends Activity {
         List<Long> recentMovieIds = new ArrayList<>(recentIds);
         int year = LocalDate.now().getYear();
         long account = accountId;
-        screenTasks.run(() -> makePick(catalog.rollMovie(account, year, recentMovieIds), account, false),
+        screenTasks.run(() -> makePick(catalog.rollMovie(account, year, recentMovieIds), account),
                 pick -> {
                     if (pick == null) {
                         finishUnsuccessfulRoll(R.string.dice_no_eligible_movies);
@@ -187,13 +195,12 @@ public final class DiceActivity extends Activity {
                 }, () -> finishUnsuccessfulRoll(R.string.dice_load_error));
     }
 
-    private Pick makePick(Movie movie, long account, boolean guestWatched) {
+    private Pick makePick(Movie movie, long account) {
         if (movie == null) {
             return null;
         }
         boolean hasSaved = account != NO_ACCOUNT && watchlist().containsMovie(account, movie.id());
-        boolean hasWatched = account == NO_ACCOUNT ? guestWatched
-                : hasSaved && catalog.isWatched(account, movie.id());
+        boolean hasWatched = hasSaved && catalog.isWatched(account, movie.id());
         return new Pick(movie, catalog.poster(movie.id()), catalog.genres(movie.id()), hasSaved, hasWatched);
     }
 
@@ -241,18 +248,18 @@ public final class DiceActivity extends Activity {
     }
 
     @SuppressWarnings("deprecation")
-    private void addToWatchlist() {
-        if (busy || saved || activePick == null || pendingSaveId != NO_PICK) {
+    private void requestWatchlistSave(boolean markWatched) {
+        if (!canSave(markWatched)) {
             return;
         }
         if (accountId == NO_ACCOUNT) {
-            pendingSaveId = activePick.movie().id();
+            pendingSave = new PendingSave(activePick.movie().id(), markWatched);
             updateButtons();
             Intent intent = new Intent(this, MainActivity.class).putExtra(MainActivity.SIGN_IN_FOR_MEDIA, true);
             startActivityForResult(intent, REQUEST_SIGN_IN);
             return;
         }
-        saveCurrentPick();
+        saveCurrentPick(markWatched);
     }
 
     @Override
@@ -262,12 +269,14 @@ public final class DiceActivity extends Activity {
         if (request != REQUEST_SIGN_IN) {
             return;
         }
-        if (resultCode != RESULT_OK || currentAccount() == NO_ACCOUNT) {
-            pendingSaveId = NO_PICK;
+        long signedInAccount = currentAccount();
+        if (resultCode != RESULT_OK || signedInAccount == NO_ACCOUNT) {
+            pendingSave = null;
+            saveAfterRestore = false;
             updateButtons();
             return;
         }
-        accountId = currentAccount();
+        accountId = signedInAccount;
         if (activePick == null) {
             saveAfterRestore = true;
         } else {
@@ -276,19 +285,26 @@ public final class DiceActivity extends Activity {
     }
 
     private void finishPendingSave() {
-        long movieId = pendingSaveId;
-        pendingSaveId = NO_PICK;
-        if (activePick != null && activePick.movie().id() == movieId) {
-            saveCurrentPick();
+        PendingSave requestedSave = pendingSave;
+        pendingSave = null;
+        saveAfterRestore = false;
+        if (requestedSave != null && activePick != null && activePick.movie().id() == requestedSave.movieId()) {
+            saveCurrentPick(requestedSave.markWatched());
+        } else {
+            updateButtons();
         }
     }
 
-    private void saveCurrentPick() {
+    private void saveCurrentPick(boolean markWatched) {
         long movieId = activePick.movie().id();
         long account = accountId;
         status.setVisibility(View.GONE);
         busy = true;
         updateButtons();
+        if (markWatched) {
+            savePickAsWatched(account, movieId);
+            return;
+        }
         screenTasks.run(() -> {
             watchlist().addMovie(account, movieId);
             return catalog.isWatched(account, movieId);
@@ -300,20 +316,7 @@ public final class DiceActivity extends Activity {
         }, this::showWatchlistError);
     }
 
-    private void markWatched() {
-        if (busy || watched || activePick == null) {
-            return;
-        }
-        if (accountId == NO_ACCOUNT) {
-            watched = true;
-            updateButtons();
-            return;
-        }
-        long movieId = activePick.movie().id();
-        long account = accountId;
-        status.setVisibility(View.GONE);
-        busy = true;
-        updateButtons();
+    private void savePickAsWatched(long account, long movieId) {
         screenTasks.run(() -> WatchlistActions.saveAsWatched(this, account, movieId), success -> {
             busy = false;
             watched = success;
@@ -334,15 +337,21 @@ public final class DiceActivity extends Activity {
     }
 
     private void updateButtons() {
-        rollButton.setEnabled(!busy);
-        addButton.setEnabled(!busy && !saved && pendingSaveId == NO_PICK);
+        rollButton.setEnabled(!busy && pendingSave == null);
+        addButton.setEnabled(canSave(false));
         addButton.setText(saved ? R.string.in_watchlist : R.string.add_to_watchlist);
-        watchedButton.setEnabled(!busy && !watched);
+        watchedButton.setEnabled(canSave(true));
         watchedButton.setText(watched ? R.string.watched : R.string.already_watched);
+    }
+
+    private boolean canSave(boolean markWatched) {
+        return !busy && pendingSave == null && activePick != null && !(markWatched ? watched : saved);
     }
 
     private void showLoadError() {
         busy = false;
+        pendingSave = null;
+        saveAfterRestore = false;
         showStatus(R.string.dice_load_error);
         updateButtons();
     }
