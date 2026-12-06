@@ -1,0 +1,17 @@
+﻿--------- beginning of main
+12-04 22:49:17.758  4764  4764 D DatabaseTest: Movie count: 9825
+12-04 22:49:17.761  4764  4784 D AccountTest: Username exists: true
+12-04 22:49:20.349  4764  4784 D AccountTest: Correct password: 1
+12-04 22:49:22.167  4764  4784 D AccountTest: Wrong password: null
+12-04 22:49:22.167  4764  4784 D AccountTest: Unknown username: null
+12-04 22:49:22.168  4764  4784 D WatchlistTest: Testing movie ID: 5
+12-04 22:49:22.173  4764  4784 D WatchlistTest: Add movie: true
+12-04 22:49:22.173  4764  4784 D WatchlistTest: Duplicate addition: false
+12-04 22:49:22.173  4764  4784 D WatchlistTest: Contains movie: true
+12-04 22:49:22.173  4764  4784 D WatchlistTest: Watchlist count: 1
+12-04 22:49:22.177  4764  4784 D WatchlistTest: Mark as watched: true
+12-04 22:49:22.177  4764  4784 D WatchlistTest: Movie: Four Rooms, watched: 1
+12-04 22:49:22.181  4764  4784 D WatchlistTest: Remove movie: true
+12-04 22:49:22.181  4764  4784 D WatchlistTest: Contains after removal: false
+12-04 22:49:22.181  4764  4784 D WatchlistTest: Final watchlist count: 0
+12-04 22:49:22.181  4764  4784 D WatchlistTest: Testing complete
