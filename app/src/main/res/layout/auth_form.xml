@@ -1,0 +1,62 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/panel"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/username"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="username"
+        android:background="@drawable/field"
+        android:hint="@string/username"
+        android:imeOptions="actionNext"
+        android:inputType="textNoSuggestions"
+        android:minHeight="52dp"
+        android:padding="13dp"
+        android:singleLine="true"
+        android:textColor="@color/cream"
+        android:textColorHint="@color/muted" />
+
+    <EditText
+        android:id="@+id/password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:autofillHints="password"
+        android:background="@drawable/field"
+        android:hint="@string/password"
+        android:imeOptions="actionDone"
+        android:inputType="textPassword"
+        android:minHeight="52dp"
+        android:padding="13dp"
+        android:saveEnabled="false"
+        android:singleLine="true"
+        android:textColor="@color/cream"
+        android:textColorHint="@color/muted" />
+
+    <TextView
+        android:id="@+id/auth_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:textColor="@color/coral"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/auth_submit"
+        style="@style/Scrim.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" />
+
+    <Button
+        android:id="@+id/auth_switch"
+        style="@style/Scrim.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
+</LinearLayout>

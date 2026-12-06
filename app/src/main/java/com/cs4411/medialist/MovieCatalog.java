@@ -1,0 +1,193 @@
+package com.cs4411.medialist;
+
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
+import com.cs4411.medialist.database.DatabaseHelper;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+final class MovieCatalog {
+    private static final String MOVIE_COLUMNS = "id, title, release_year, overview, has_poster";
+    private static final int HOME_RAIL_SIZE = 6;
+    private final Context context;
+
+    MovieCatalog(Context context) {
+        this.context = context.getApplicationContext();
+    }
+
+    record Movie(long id, String title, Integer year, String overview,
+                 boolean hasPoster, boolean watched) {
+        static Movie from(Cursor cursor, boolean saved) {
+            int yearColumn = cursor.getColumnIndexOrThrow("release_year");
+            return new Movie(
+                    cursor.getLong(cursor.getColumnIndexOrThrow("id")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                    cursor.isNull(yearColumn) ? null : cursor.getInt(yearColumn),
+                    cursor.getString(cursor.getColumnIndexOrThrow("overview")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("has_poster")) != 0,
+                    saved && cursor.getInt(cursor.getColumnIndexOrThrow("watched")) != 0
+            );
+        }
+    }
+
+    record HomeSelection(List<Movie> featured, List<Movie> popular, String genre, List<Movie> spotlight) {}
+
+    HomeSelection homeSelection() {
+        List<Movie> featured = readMovies("WHERE has_poster = 1 ORDER BY RANDOM() LIMIT 4", null);
+        Set<Long> shown = new HashSet<>();
+        for (Movie movie : featured) {
+            shown.add(movie.id());
+        }
+
+        List<Movie> popular = takeUnseen(readMovies(
+                "WHERE id IN (SELECT id FROM movies WHERE has_poster = 1 "
+                        + "ORDER BY popularity DESC, id LIMIT 80) ORDER BY RANDOM() LIMIT 16", null), shown);
+        String genreName = "";
+        String genreId = null;
+        try (Cursor cursor = database().rawQuery(
+                "SELECT id, name FROM genres WHERE id IN (12, 16, 27, 35, 53, 878) "
+                        + "ORDER BY RANDOM() LIMIT 1", null)) {
+            if (cursor.moveToFirst()) {
+                genreId = cursor.getString(0);
+                genreName = cursor.getString(1);
+            }
+        }
+        List<Movie> spotlight = genreId == null ? Collections.emptyList() : takeUnseen(
+                readMovies("WHERE has_poster = 1 AND id IN "
+                                + "(SELECT movie_id FROM movie_genres WHERE genre_id = ?) "
+                                + "ORDER BY popularity DESC, id LIMIT 16",
+                        new String[]{genreId}), shown);
+        return new HomeSelection(featured, popular, genreName, spotlight);
+    }
+
+    private List<Movie> takeUnseen(List<Movie> candidates, Set<Long> shown) {
+        List<Movie> picked = new ArrayList<>();
+        for (Movie movie : candidates) {
+            if (shown.add(movie.id())) {
+                picked.add(movie);
+                if (picked.size() == HOME_RAIL_SIZE) {
+                    break;
+                }
+            }
+        }
+        return picked;
+    }
+
+    List<Movie> allMovies() {
+        return readMovies("ORDER BY popularity DESC, id", null);
+    }
+
+    Movie rollMovie(long accountId, int currentYear, List<Long> recentIds) {
+        String query = "WHERE has_poster = 1 AND (release_year IS NULL OR release_year <= ?) "
+                + "AND NOT EXISTS (SELECT 1 FROM watchlist WHERE account_id = ? "
+                + "AND movie_id = movies.id AND watched = 1)";
+        List<String> args = new ArrayList<>();
+        args.add(Integer.toString(currentYear));
+        args.add(Long.toString(accountId));
+        if (!recentIds.isEmpty()) {
+            query += " AND id NOT IN (" + String.join(",", Collections.nCopies(recentIds.size(), "?")) + ")";
+            for (long id : recentIds) {
+                args.add(Long.toString(id));
+            }
+        }
+        return firstMovie(query + " ORDER BY RANDOM() LIMIT 1", args.toArray(new String[0]));
+    }
+
+    Movie movie(long id) {
+        return firstMovie("WHERE id = ?", new String[]{Long.toString(id)});
+    }
+
+    Movie nextSwipeMovie(long accountId, int year, Set<String> dismissed, long currentId) {
+        try (Cursor cursor = database().rawQuery(
+                "SELECT " + MOVIE_COLUMNS + " FROM movies WHERE has_poster = 1 "
+                        + "AND (release_year IS NULL OR release_year <= ?) AND id != ? "
+                        + "AND NOT EXISTS (SELECT 1 FROM watchlist WHERE account_id = ? AND movie_id = movies.id) "
+                        + "ORDER BY RANDOM()",
+                new String[]{Integer.toString(year), Long.toString(currentId), Long.toString(accountId)})) {
+            int idColumn = cursor.getColumnIndexOrThrow("id");
+            while (cursor.moveToNext()) {
+                if (!dismissed.contains(cursor.getString(idColumn))) {
+                    return Movie.from(cursor, false);
+                }
+            }
+        }
+        return null;
+    }
+
+    List<Bitmap> reelPosters() {
+        List<Bitmap> posters = new ArrayList<>();
+        try (Cursor cursor = database().rawQuery(
+                "SELECT id FROM (SELECT id FROM movies WHERE has_poster = 1 "
+                        + "ORDER BY popularity DESC, id LIMIT 140) ORDER BY RANDOM() LIMIT 16",
+                null)) {
+            while (cursor.moveToNext()) {
+                Bitmap poster = poster(cursor.getLong(0));
+                if (poster != null) {
+                    posters.add(poster);
+                }
+            }
+        }
+        return posters;
+    }
+
+    boolean isWatched(long accountId, long movieId) {
+        try (Cursor cursor = database().rawQuery(
+                "SELECT 1 FROM watchlist WHERE account_id = ? AND movie_id = ? AND watched = 1",
+                new String[]{Long.toString(accountId), Long.toString(movieId)})) {
+            return cursor.moveToFirst();
+        }
+    }
+
+    private Movie firstMovie(String query, String[] args) {
+        try (Cursor cursor = database().rawQuery("SELECT " + MOVIE_COLUMNS + " FROM movies " + query, args)) {
+            return cursor.moveToFirst() ? Movie.from(cursor, false) : null;
+        }
+    }
+
+    private List<Movie> readMovies(String querySuffix, String[] args) {
+        List<Movie> movies = new ArrayList<>();
+        try (Cursor cursor = database().rawQuery(
+                "SELECT " + MOVIE_COLUMNS + " FROM movies " + querySuffix, args)) {
+            while (cursor.moveToNext()) {
+                movies.add(Movie.from(cursor, false));
+            }
+        }
+        return movies;
+    }
+
+    List<String> genres(long movieId) {
+        List<String> genres = new ArrayList<>();
+        try (Cursor cursor = database().rawQuery(
+                "SELECT genres.name FROM genres JOIN movie_genres "
+                        + "ON genres.id = movie_genres.genre_id "
+                        + "WHERE movie_genres.movie_id = ? ORDER BY genres.name",
+                new String[]{Long.toString(movieId)})) {
+            while (cursor.moveToNext()) {
+                genres.add(cursor.getString(0));
+            }
+        }
+        return genres;
+    }
+
+    Bitmap poster(long movieId) {
+        try (InputStream input = context.getAssets().open("posters/" + movieId + ".jpg")) {
+            return BitmapFactory.decodeStream(input);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private SQLiteDatabase database() {
+        return DatabaseHelper.getInstance(context).getReadableDatabase();
+    }
+}

@@ -30,9 +30,15 @@ dependencies {
 }
 
 abstract class GenerateDatabaseAsset extends DefaultTask {
+    @javax.inject.Inject
+    abstract FileSystemOperations getFileSystemOperations()
 
     @InputFile
     abstract RegularFileProperty getSourceDatabase()
+
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSourcePosters()
 
     @OutputDirectory
     abstract DirectoryProperty getOutputDirectory()
@@ -47,6 +53,12 @@ abstract class GenerateDatabaseAsset extends DefaultTask {
                 new File(output, "medialist.db").toPath(),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING
         )
+
+        fileSystemOperations.sync {
+            from sourcePosters
+            include '*.jpg'
+            into new File(output, "posters")
+        }
     }
 }
 
@@ -61,6 +73,7 @@ androidComponents {
                     rootProject.layout.projectDirectory
                             .file("database/medialist.db")
             )
+            sourcePosters.set(rootProject.layout.projectDirectory.dir("database/posters"))
         }
 
         variant.sources.assets.addGeneratedSourceDirectory(

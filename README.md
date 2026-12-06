@@ -1,7 +1,8 @@
-# Media List
+# Scrim
 
-Java and XML starter for the CS4411 Android project. Open the empty media list,
-tap **Add media** to preview the form, and tap **Cancel** to return.
+Scrim is the Java and XML frontend for the CS4411 Android project. Home shows
+featured films and Browse shows the full bundled SQLite catalog. Open a film
+for its details, or sign in through Profile to manage your saved films in Watchlist.
 
 The screen layouts are in `app/src/main/res/layout`. Their Java activities are in
 `app/src/main/java/com/cs4411/medialist`.
@@ -21,4 +22,4 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 ./gradlew :app:installDebug
 ```
 
-Open **Media List** from the emulator's app drawer.
+Open **Scrim** from the emulator's app drawer.
