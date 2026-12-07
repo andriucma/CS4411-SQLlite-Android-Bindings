@@ -1,0 +1,6 @@
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report/catalog_latency_reduction.pdf}
+\caption{Reduction in mean SQL latency after adding two indexes and rewriting genre filters as JOINs. Each mean uses ten timed repetitions on one pair of warmed database copies. The year filter was slower in this run. Top~80 measures deterministic ID selection. The timings cover SQL execution and cursor materialization.}
+\label{fig:catalog-latency-reduction}
+\end{figure}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Search latency by index configuration.}
+\label{tab:search_indexes}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Workload & Base & Title & Year & Pop. & Poster/pop. & All \\
+\midrule
+Browse & 42.735 & 44.370 & 39.606 & 33.447 & 43.375 & 34.255 \\
+Title substring & 4.416 & 4.358 & 4.076 & 4.367 & 4.629 & 4.689 \\
+Year range & 8.047 & 9.312 & 8.064 & 10.220 & 8.763 & 8.778 \\
+Action & 11.544 & 11.357 & 13.101 & 12.214 & 12.772 & 12.864 \\
+Combined & 3.670 & 3.878 & 2.872 & 6.818 & 3.154 & 2.624 \\
+Top 80 & 1.437 & 1.452 & 1.502 & 0.175 & 0.062 & 0.072 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Mean time (ms); five timed executions per combination. Full sample SDs and all raw trials are in the supporting CSVs.\par}
+\end{table}

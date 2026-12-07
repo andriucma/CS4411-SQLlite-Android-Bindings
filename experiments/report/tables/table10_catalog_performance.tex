@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Catalog query performance before and after optimization.}
+\label{tab:catalog_optimization_performance}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Workload & Before (ms) & After (ms) & Speedup \\
+\midrule
+Browse & 53.174 $\pm$ 8.436 & 51.971 $\pm$ 5.192 & 1.02$\times$ \\
+Title search & 4.054 $\pm$ 0.385 & 3.865 $\pm$ 0.287 & 1.05$\times$ \\
+Year filter & 11.145 $\pm$ 1.529 & 12.003 $\pm$ 1.622 & 0.93$\times$ \\
+Action & 21.949 $\pm$ 1.454 & 11.587 $\pm$ 0.650 & 1.89$\times$ \\
+Action + Thriller & 7.462 $\pm$ 0.730 & 5.389 $\pm$ 0.648 & 1.38$\times$ \\
+Genres + year & 3.433 $\pm$ 0.585 & 2.635 $\pm$ 0.594 & 1.30$\times$ \\
+Title + genre + year & 3.482 $\pm$ 0.296 & 1.779 $\pm$ 0.218 & 1.96$\times$ \\
+Top 80 & 1.096 $\pm$ 0.192 & 0.063 $\pm$ 0.011 & 17.34$\times$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Mean $\pm$ sample SD; ten timed executions per configuration on one pair of database copies. Speedup = before/after mean. Top 80 measures only the deterministic ID selection query, not the full recommendation or UI pipeline.\par}
+\end{table}

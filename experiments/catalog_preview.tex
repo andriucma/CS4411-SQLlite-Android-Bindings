@@ -1,0 +1,22 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=3.17cm,right=3.17cm,top=2.54cm,bottom=2.54cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,booktabs,caption,fancyhdr}
+\captionsetup{font=small}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CS4411 | Databases II}
+\fancyhead[R]{\small Western University}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setcounter{table}{8}
+\begin{document}
+\section*{Application optimization and validation}
+\input{report/tables/table09_catalog_decisions}
+\input{report/tables/table10_catalog_performance}
+\clearpage
+\section*{Functional validation and storage trade-off}
+\input{report/tables/table11_catalog_validation}
+\noindent The physical catalog grew from 3,485,696 to 3,964,928 bytes (3.324 to 3.781 MiB), an increase of 468 KiB or 13.75\%. These measurements exclude the full APK and poster assets.\par\medskip
+\noindent The top-80 query exhibited a 17.34$\times$ speedup. All four genre-related workloads had lower mean latency, while the year-filtering mean increased by 7.7\%. These are descriptive results from warmed SQL executions, not end-to-end UI performance or statistically independent database builds.
+\end{document}

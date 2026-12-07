@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Query performance across catalog sizes.}
+\label{tab:index_scalability}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rlrrr}
+\toprule
+Rows & Workload & Baseline (ms) & Targeted (ms) & All five (ms) \\
+\midrule
+1,000 & Title substring & 0.894 $\pm$ 0.172 & 0.770 $\pm$ 0.229 & 0.659 $\pm$ 0.071 \\
+ & Year range & 1.907 $\pm$ 0.287 & 1.710 $\pm$ 0.210 & 1.579 $\pm$ 0.200 \\
+ & Action & 2.457 $\pm$ 0.907 & 1.927 $\pm$ 0.488 & 1.562 $\pm$ 0.356 \\
+ & Combined & 0.646 $\pm$ 0.076 & 0.416 $\pm$ 0.052 & 0.421 $\pm$ 0.066 \\
+ & Top 80 & 0.465 $\pm$ 0.189 & 0.144 $\pm$ 0.022 & 0.171 $\pm$ 0.034 \\
+9,825 & Title substring & 5.344 $\pm$ 1.017 & 6.059 $\pm$ 0.371 & 6.442 $\pm$ 0.541 \\
+ & Year range & 10.280 $\pm$ 1.445 & 12.648 $\pm$ 1.364 & 12.145 $\pm$ 2.340 \\
+ & Action & 11.826 $\pm$ 1.764 & 11.974 $\pm$ 1.021 & 12.524 $\pm$ 1.282 \\
+ & Combined & 4.908 $\pm$ 0.631 & 4.337 $\pm$ 0.476 & 3.982 $\pm$ 0.686 \\
+ & Top 80 & 2.181 $\pm$ 0.431 & 0.169 $\pm$ 0.041 & 0.232 $\pm$ 0.096 \\
+100,000 & Title substring & 44.194 $\pm$ 1.643 & 41.253 $\pm$ 0.715 & 42.214 $\pm$ 1.511 \\
+ & Year range & 312.825 $\pm$ 10.053 & 404.481 $\pm$ 23.466 & 400.521 $\pm$ 4.767 \\
+ & Action & 379.564 $\pm$ 10.415 & 322.918 $\pm$ 18.449 & 313.357 $\pm$ 15.725 \\
+ & Combined & 35.385 $\pm$ 1.143 & 25.989 $\pm$ 0.806 & 25.241 $\pm$ 1.486 \\
+ & Top 80 & 13.666 $\pm$ 0.942 & 0.151 $\pm$ 0.009 & 0.155 $\pm$ 0.009 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Mean $\pm$ sample SD across three independent database builds; each build mean uses three timed executions. All queries use the same SQL across index configurations.\par}
+\end{table}
