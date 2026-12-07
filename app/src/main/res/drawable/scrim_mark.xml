@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp" android:height="100dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+
+    <path android:fillColor="@color/logo_white"
+        android:pathData="M28,0H72C89,0 100,11 100,28V72C100,89 89,100 72,100H28C11,100 0,89 0,72V28C0,11 11,0 28,0Z" />
+
+    <path android:pathData="M42,40L72,48C80,50 83,54 81,58C79,63 72,65 66,67L29,57C21,55 17,52 19,48C21,44 31,42 42,40Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="21" android:startY="43" android:endX="72" android:endY="65"
+                android:startColor="#527500" android:centerColor="#90C507" android:endColor="#B2EB00" />
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M18,50C17,41 19,33 27,28C35,23 61,17 76,12C79,11 81,13 81,16V25C81,29 79,31 76,32L33,44C25,46 20,48 19,53C18,52 18,51 18,50Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="20" android:startY="48" android:endX="80" android:endY="16"
+                android:startColor="#D6FF00" android:endColor="#A9E600" />
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M81,52C83,55 83,59 82,63C80,71 75,75 65,78L24,89C21,90 19,88 19,85V77C19,74 21,72 24,71L65,60C74,58 80,56 81,52Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="20" android:startY="86" android:endX="79" android:endY="54"
+                android:startColor="#A9E500" android:endColor="#D4FF00" />
+        </aapt:attr>
+    </path>
+
+    <group>
+        <path android:fillColor="@color/logo_white"
+            android:pathData="M45,26L48,25Q50,25 50,27V30Q50,32 48,32.5L45,33.3Q43,33.6 43,31.7V28.5Q43,26.7 45,26Z M58,22L61,21Q63,21 63,23V26Q63,28 61,28.5L58,29.3Q56,29.6 56,27.7V24.5Q56,22.7 58,22Z M71,18L74,17Q76,17 76,19V22Q76,24 74,24.5L71,25.3Q69,25.6 69,23.7V20.5Q69,18.7 71,18Z" />
+        <path android:fillColor="@color/logo_white"
+            android:pathData="M25,77L28,76Q30,76 30,78V81Q30,83 28,83.5L25,84.3Q23,84.6 23,82.7V79.5Q23,77.7 25,77Z M36,74L39,73Q41,73 41,75V78Q41,80 39,80.5L36,81.3Q34,81.6 34,79.7V76.5Q34,74.7 36,74Z M48,70.8L51,69.8Q53,69.8 53,71.8V74.8Q53,76.8 51,77.3L48,78.1Q46,78.4 46,76.5V73.3Q46,71.5 48,70.8Z M60,67.4L63,66.4Q65,66.4 65,68.4V71.4Q65,73.4 63,73.9L60,74.7Q58,75 58,73.1V69.9Q58,68.1 60,67.4Z" />
+    </group>
+</vector>

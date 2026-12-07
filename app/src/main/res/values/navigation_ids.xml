@@ -1,0 +1,7 @@
+<resources>
+    <item name="nav_home" type="id" />
+    <item name="nav_browse" type="id" />
+    <item name="nav_dice" type="id" />
+    <item name="nav_swipe" type="id" />
+    <item name="nav_watchlist" type="id" />
+</resources>

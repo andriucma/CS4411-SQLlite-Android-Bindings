@@ -1,9 +1,49 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MediaList" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:colorAccent">#315D49</item>
-        <item name="android:statusBarColor">#FFFFFF</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+    <style name="Theme.MediaList" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/brand_lime</item>
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/cream</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Scrim.Title" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="Scrim.Section" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="Scrim.Button" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/button_primary</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">18dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/primary_button_text</item>
+    </style>
+
+    <style name="Scrim.Button.Secondary">
+        <item name="android:background">@drawable/button_secondary</item>
+        <item name="android:textColor">@color/cream</item>
+    </style>
+
+    <style name="Scrim.Button.Quiet">
+        <item name="android:background">@drawable/button_quiet</item>
+        <item name="android:textColor">@color/muted</item>
+    </style>
+
+    <style name="Scrim.Button.Segment">
+        <item name="android:background">@drawable/watchlist_segment</item>
+        <item name="android:textColor">@color/watchlist_segment_text</item>
+        <item name="android:paddingHorizontal">8dp</item>
     </style>
 </resources>

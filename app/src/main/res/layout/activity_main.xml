@@ -1,35 +1,241 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screen_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/brand_lockup"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:contentDescription="@string/app_name"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="yes"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/scrim_mark" />
+
+            <ImageView
+                android:layout_width="94dp"
+                android:layout_height="29dp"
+                android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/scrim_wordmark" />
+        </LinearLayout>
 
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/toolbar_title"
+            style="@style/Scrim.Title"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="30sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_marginStart="9dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/empty_list"
-            android:textAppearance="?android:attr/textAppearanceMedium" />
+            android:text="@string/app_name"
+            android:textSize="24sp" />
 
-        <Button
-            android:id="@+id/add_media"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/add_media" />
+        <Space
+            android:id="@+id/brand_header_spacer"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <include layout="@layout/profile_shortcut" />
     </LinearLayout>
-</FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="24dp" />
+        </ScrollView>
+
+        <include layout="@layout/watchlist_screen" />
+
+        <LinearLayout
+            android:id="@+id/browse_screen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="12dp">
+
+                <EditText
+                    android:id="@+id/browse_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/field"
+                    android:hint="@string/search_hint"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions"
+                    android:minHeight="52dp"
+                    android:paddingStart="13dp"
+                    android:paddingTop="13dp"
+                    android:paddingEnd="52dp"
+                    android:paddingBottom="13dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="@color/cream"
+                    android:textColorHint="@color/muted" />
+
+                <ImageButton
+                    android:id="@+id/browse_search_clear"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="2dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/clear_search"
+                    android:src="@drawable/ic_close"
+                    android:tint="@color/muted"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clipToPadding="false"
+                android:paddingStart="20dp"
+                android:paddingEnd="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/browse_genres"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/browse_from_year"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/field"
+                    android:hint="@string/from_year"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:minHeight="48dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="@color/cream"
+                    android:textColorHint="@color/muted" />
+
+                <EditText
+                    android:id="@+id/browse_to_year"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/field"
+                    android:hint="@string/to_year"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:minHeight="48dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="@color/cream"
+                    android:textColorHint="@color/muted" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/browse_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="12dp"
+                android:textColor="@color/muted"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/browse_no_results"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:textColor="@color/cream"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <GridView
+                android:id="@+id/browse_grid"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:columnWidth="106dp"
+                android:fastScrollEnabled="true"
+                android:horizontalSpacing="8dp"
+                android:numColumns="auto_fit"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="24dp"
+                android:saveEnabled="false"
+                android:stretchMode="columnWidth"
+                android:verticalSpacing="12dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <include layout="@layout/scrim_navigation" />
+</LinearLayout>

@@ -1,0 +1,14 @@
+<resources>
+    <color name="ink">#0C0F0A</color>
+    <color name="surface">#151912</color>
+    <color name="raised">#20251A</color>
+    <color name="stroke">#343C2B</color>
+    <color name="cream">#F4F5ED</color>
+    <color name="muted">#AFB7A4</color>
+    <color name="coral">#FF9E97</color>
+    <color name="brand_lime">#D0F746</color>
+    <color name="brand_tint">#303921</color>
+    <color name="brand_ripple">#26D0F746</color>
+    <color name="swipe_watched">#9BDDE9</color>
+    <color name="logo_white">#F4F5F2</color>
+</resources>

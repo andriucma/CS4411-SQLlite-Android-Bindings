@@ -1,0 +1,10 @@
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/open_profile"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:background="@drawable/profile_avatar"
+    android:contentDescription="@string/profile"
+    android:padding="12dp"
+    android:scaleType="fitCenter"
+    android:src="@drawable/ic_profile"
+    android:tint="@color/brand_lime" />
