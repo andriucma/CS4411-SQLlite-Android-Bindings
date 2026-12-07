@@ -1,25 +1,27 @@
 # Scrim
 
-Scrim is the Java and XML frontend for the CS4411 Android project. Home shows
-featured films and Browse shows the full bundled SQLite catalog. Open a film
-for its details, or sign in through Profile to manage your saved films in Watchlist.
+Scrim is an Android app for finding movies and keeping a watchlist. It comes with 9,825 films and works offline.
 
-The screen layouts are in `app/src/main/res/layout`. Their Java activities are in
-`app/src/main/java/com/cs4411/medialist`.
+## Features
 
-## Run on a Mac
+**Home** shows featured movies and popular picks. Tap a movie to see its poster, release year, genres and description.
 
-1. Install Android Studio and use SDK Manager to install Android SDK Platform 36.
-2. Open this repository in Android Studio. Use JDK 17 for Gradle.
-3. In Device Manager, create a Pixel emulator with an ARM64 image for Apple Silicon.
-4. Select the emulator and click **Run**. You can edit the Java and XML files in VS Code.
+**Browse** lets you search by title and filter by genre and release year. You can use search and filters together.
 
-With the Android SDK configured and an emulator running, you can also build and
-install the debug app from the VS Code terminal.
+**Swipe** shows one movie at a time. Swipe left to skip it, right to save it for later or up to mark it as watched. The buttons below the movie do the same thing.
 
-```sh
-export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
-./gradlew :app:installDebug
-```
+**Dice** picks a random movie. You can roll again, save the pick or mark it as watched.
 
-Open **Scrim** from the emulator's app drawer.
+**Watchlist** keeps your saved movies in two tabs called To Watch and Watched. You can move movies between the tabs, and your list stays saved when you close the app.
+
+**Profile** is where you create an account and sign in. Each account has its own watchlist on the device.
+
+## How Scrim uses SQLite
+
+Scrim uses Java and XML for its screens and Android’s SQLite tools to read and save data. The app copies the bundled movie database onto the device the first time it runs. Browse reads that database to search by title and filter by genre and year. Swipe and Dice also pick films from the same catalog. SQLite stores local accounts and each account’s watchlist, including which films were watched. As part of the project, we tested how grouping writes, recording changes, reading while writing, freeing storage and adding indexes affect database performance.
+
+## Run the app
+
+1. Open this folder in Android Studio.
+2. Install Android SDK Platform 36 and set the Gradle JDK to 17.
+3. Start an emulator in Device Manager, select it and click Run.
