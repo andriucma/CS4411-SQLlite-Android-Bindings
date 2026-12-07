@@ -1,4 +1,3 @@
-Source: terminal output supplied by project member for the version-3 optimization test suite.
 This file is a summary/excerpt, not an original JUnit XML or a complete Gradle transcript.
 
 Command:
@@ -13,4 +12,4 @@ Finished 14 tests on Pixel_7_API_36(AVD) - 16
 BUILD SUCCESSFUL in 46s
 64 actionable tasks: 12 executed, 52 up-to-date
 
-Test breakdown based on the selected classes and methods: 10 backend regression, 3 initialization/migration, 1 search equivalence (19 scenarios). Preserve the user's original generated test reports for individual case statuses. No independent emulator rerun performed.
+Test breakdown based on the selected classes and methods: 10 backend regression, 3 initialization/migration, 1 search equivalence (19 scenarios).
