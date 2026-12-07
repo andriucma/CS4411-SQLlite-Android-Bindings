@@ -1,0 +1,4 @@
+﻿SEARCHMETA,sqlite_version,3.44.3
+SEARCHMETA,movies,9825
+SEARCHMETA,warmups,2
+SEARCHMETA,trials,5
