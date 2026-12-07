@@ -13,12 +13,17 @@ import java.io.IOException;
 public final class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "medialist.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
     private static DatabaseHelper instance;
 
     private DatabaseHelper(Context context) {
-        super(context, DATABASE_NAME, null, DATABASE_VERSION);
-        copyDatabaseIfNeeded(context);
+        this(context, DATABASE_NAME);
+    }
+
+    // Package-private so migration tests can open an isolated named database.
+    DatabaseHelper(Context context, String databaseName) {
+        super(context, databaseName, null, DATABASE_VERSION);
+        copyDatabaseIfNeeded(context, databaseName);
     }
 
     public static synchronized DatabaseHelper getInstance(Context context) {
@@ -30,8 +35,8 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
         return instance;
     }
 
-    private void copyDatabaseIfNeeded(Context context) {
-        File databaseFile = context.getDatabasePath(DATABASE_NAME);
+    private void copyDatabaseIfNeeded(Context context, String databaseName) {
+        File databaseFile = context.getDatabasePath(databaseName);
 
         if (databaseFile.exists()) {
             return;
@@ -44,7 +49,7 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
                     "Could not create database directory");
         }
 
-        File temporaryFile = new File(directory, DATABASE_NAME + ".tmp");
+        File temporaryFile = new File(directory, databaseName + ".tmp");
 
         try {
             try (InputStream input = context.getAssets().open(DATABASE_NAME);
@@ -110,22 +115,34 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
         db.setForeignKeyConstraintsEnabled(true);
     }
 
+    private void createCatalogIndexes(SQLiteDatabase db) {
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_movies_poster_popularity "
+                + "ON movies(has_poster, popularity DESC, id)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_movie_genres_reverse "
+                + "ON movie_genres(genre_id, movie_id)");
+    }
+
     @Override
     public void onCreate(SQLiteDatabase db) {
         createUserTables(db);
+        createCatalogIndexes(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db,
                           int oldVersion, int newVersion) {
 
-        if (oldVersion == 1 && newVersion == 2) {
-            createUserTables(db);
-        } else {
+        if (oldVersion < 1 || oldVersion >= newVersion
+                || newVersion != DATABASE_VERSION) {
             throw new IllegalStateException(
                     "Unsupported database upgrade: " +
-                            oldVersion + " to " + newVersion
-            );
+                            oldVersion + " to " + newVersion);
+        }
+        if (oldVersion < 2) {
+            createUserTables(db);
+        }
+        if (oldVersion < 3) {
+            createCatalogIndexes(db);
         }
     }
 }

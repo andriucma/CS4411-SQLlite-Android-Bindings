@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -111,19 +112,46 @@ final class MovieCatalog {
      * Titles that start with the text come first, then the most popular.
      */
     List<Movie> search(String text, Collection<Long> genreIds, Integer fromYear, Integer toYear) {
+        SearchQuery searchQuery = buildSearchQuery(text, genreIds, fromYear, toYear);
+        return readMovies(searchQuery.suffix(), searchQuery.args());
+    }
+
+    record SearchQuery(String suffix, String[] args) {}
+
+    // Keep query construction reusable by instrumentation benchmarks.
+    static SearchQuery buildSearchQuery(String text, Collection<Long> genreIds,
+                                        Integer fromYear, Integer toYear) {
         String trimmed = text.trim();
-        StringBuilder query = new StringBuilder("WHERE 1");
+        StringBuilder query = new StringBuilder();
         List<String> args = new ArrayList<>();
+        Set<Long> distinctGenres = new LinkedHashSet<>(genreIds);
+        // One join per distinct genre preserves AND semantics. The PK on
+        // (movie_id, genre_id) prevents duplicate rows for each join.
+        // SQLite permits at most 64 tables per join; normal UI has 19 genres.
+        boolean useJoins = distinctGenres.size() <= 63;
+        if (useJoins) {
+            int alias = 0;
+            for (long genreId : distinctGenres) {
+                String name = "mg" + alias++;
+                query.append(" JOIN movie_genres ").append(name)
+                        .append(" ON ").append(name).append(".movie_id = movies.id")
+                        .append(" AND ").append(name).append(".genre_id = ?");
+                args.add(Long.toString(genreId));
+            }
+        }
+        query.append(" WHERE 1");
         if (!trimmed.isEmpty()) {
             for (String word : trimmed.split("\\s+")) {
                 query.append(" AND title LIKE ? ESCAPE '\\'");
                 args.add("%" + escapeLike(word) + "%");
             }
         }
-        for (long genreId : genreIds) {
-            query.append(" AND EXISTS (SELECT 1 FROM movie_genres "
-                    + "WHERE movie_id = movies.id AND genre_id = ?)");
-            args.add(Long.toString(genreId));
+        if (!useJoins) {
+            for (long genreId : distinctGenres) {
+                query.append(" AND EXISTS (SELECT 1 FROM movie_genres "
+                        + "WHERE movie_id = movies.id AND genre_id = ?)");
+                args.add(Long.toString(genreId));
+            }
         }
         if (fromYear != null) {
             query.append(" AND release_year >= ?");
@@ -139,7 +167,7 @@ final class MovieCatalog {
             args.add(escapeLike(trimmed) + "%");
         }
         query.append("popularity DESC, id");
-        return readMovies(query.toString(), args.toArray(new String[0]));
+        return new SearchQuery(query.toString(), args.toArray(new String[0]));
     }
 
     /** Makes %, _ and \ match themselves in a LIKE pattern that uses ESCAPE '\'. */

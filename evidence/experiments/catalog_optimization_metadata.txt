@@ -1,0 +1,6 @@
+﻿PRODMETA,sqlite_version,3.44.3
+PRODMETA,movies,9825
+PRODMETA,warmups,3
+PRODMETA,trials,10
+PRODMETA,baseline_bytes,3485696
+PRODMETA,indexed_bytes,3964928
