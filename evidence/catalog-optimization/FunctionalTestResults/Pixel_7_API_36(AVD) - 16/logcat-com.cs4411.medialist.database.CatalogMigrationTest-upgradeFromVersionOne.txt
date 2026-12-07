@@ -1,0 +1,2 @@
+12-06 20:18:45.473  5536  5553 I TestRunner: started: upgradeFromVersionOne(com.cs4411.medialist.database.CatalogMigrationTest)
+12-06 20:18:45.556  5536  5553 I TestRunner: finished: upgradeFromVersionOne(com.cs4411.medialist.database.CatalogMigrationTest)

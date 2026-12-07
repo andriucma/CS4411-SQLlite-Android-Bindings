@@ -1,0 +1,2 @@
+12-04 23:21:01.798  5102  5123 I TestRunner: started: testDatabaseIntegrity(com.cs4411.medialist.database.DatabaseTest)
+12-04 23:21:02.025  5102  5123 I TestRunner: finished: testDatabaseIntegrity(com.cs4411.medialist.database.DatabaseTest)

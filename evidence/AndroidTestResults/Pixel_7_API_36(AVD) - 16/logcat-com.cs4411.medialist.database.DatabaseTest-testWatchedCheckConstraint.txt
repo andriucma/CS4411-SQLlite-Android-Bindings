@@ -1,0 +1,20 @@
+12-04 23:20:49.984  5102  5123 I TestRunner: started: testWatchedCheckConstraint(com.cs4411.medialist.database.DatabaseTest)
+12-04 23:20:50.879   712   867 D WifiClientModeImpl[12870:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=2 freq=2437 RxLinkSpeed=2
+12-04 23:20:50.879   712   867 D WifiDataStall: tx tput in kbps: 37000
+12-04 23:20:50.879   712   867 D WifiDataStall: rx tput in kbps: 37000
+12-04 23:20:50.879   712   867 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:50.879   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:50.880   712   867 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 991717669 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-04 23:20:50.880   712   867 D WifiScoreCard: txRate: 1 txSpeed: 2
+12-04 23:20:50.880   712   867 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1575422417 RSSI -50 txSpeed -1
+12-04 23:20:50.880   712   867 D WifiClientModeImpl[12870:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=2 tx=0.8, 0.0, 0.0 rx=0.7 bcn=0 [on:0 tx:0 rx:0 period:3004] from screen [on:0 period:1148121152] score=60
+12-04 23:20:51.025   712  1105 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=4398310 mSleepTimeMs=462 mIdleTimeMs=154 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[11, 33, 66, 88, 99],mRxTimeMs=99}]}
+12-04 23:20:51.047   482   532 I netd    : tetherGetStats() -> {[]} <0.49ms>
+12-04 23:20:52.495  5102  5123 I TestRunner: finished: testWatchedCheckConstraint(com.cs4411.medialist.database.DatabaseTest)

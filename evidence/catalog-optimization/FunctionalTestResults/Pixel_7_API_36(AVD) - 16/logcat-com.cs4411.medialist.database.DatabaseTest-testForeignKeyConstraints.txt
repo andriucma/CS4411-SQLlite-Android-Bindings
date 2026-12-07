@@ -1,0 +1,5 @@
+12-06 20:18:34.118  5536  5553 I TestRunner: started: testForeignKeyConstraints(com.cs4411.medialist.database.DatabaseTest)
+12-06 20:18:34.154   732   919 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-06 20:18:34.154   732   919 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-06 20:18:34.154   732   919 D InetDiagMessage: Destroyed live tcp sockets for uids={10161} in 1ms
+12-06 20:18:36.296  5536  5553 I TestRunner: finished: testForeignKeyConstraints(com.cs4411.medialist.database.DatabaseTest)

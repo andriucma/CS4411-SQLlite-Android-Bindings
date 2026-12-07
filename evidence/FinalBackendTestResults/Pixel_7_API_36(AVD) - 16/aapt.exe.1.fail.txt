@@ -1,0 +1,21 @@
+EXECUTING: C:\Users\maxim\AppData\Local\Android\Sdk\build-tools\35.0.0\aapt.exe dump badging C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings\app\build\outputs\apk\debug\app-debug.apk
+CURRENT_WORKING_DIRECTORY: C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings
+START_TIME: 2026-12-04 23:29:14.698
+START_TIME-NANOS: 2026-12-04 23:29:14.698795300
+ENVIRONMENT:
+
+*****************************************
+STDOUT/STDERR BELOW
+===================
+12-04 23:29:14.728 30048 12084 W ResourceType: No known package when getting value for resource number 0x01080034
+12-04 23:29:14.728 30048 12084 W ResourceType: No known package when getting value for resource number 0x01080034
+AndroidManifest.xml:11: error: ERROR getting 'android:icon' attribute: attribute value reference does not exist
+package: name='com.cs4411.medialist' versionCode='1' versionName='0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+application-label:'Media List'
+===================
+END_TIME: 2026-12-04 23:29:14.736
+END_TIME-NANOS: 2026-12-04 23:29:14.736735400
+DURATION: 37ms
+EXIT CODE: 1

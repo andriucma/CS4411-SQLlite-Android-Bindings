@@ -1,0 +1,2 @@
+12-06 20:44:51.797  6267  6282 I TestRunner: started: upgradeFromVersionTwoPreservesUserData(com.cs4411.medialist.database.CatalogMigrationTest)
+12-06 20:44:51.895  6267  6282 I TestRunner: finished: upgradeFromVersionTwoPreservesUserData(com.cs4411.medialist.database.CatalogMigrationTest)

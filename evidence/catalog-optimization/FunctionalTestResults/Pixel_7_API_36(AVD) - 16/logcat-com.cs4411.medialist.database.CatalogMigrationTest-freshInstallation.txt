@@ -1,0 +1,2 @@
+12-06 20:18:45.668  5536  5553 I TestRunner: started: freshInstallation(com.cs4411.medialist.database.CatalogMigrationTest)
+12-06 20:18:45.744  5536  5553 I TestRunner: finished: freshInstallation(com.cs4411.medialist.database.CatalogMigrationTest)

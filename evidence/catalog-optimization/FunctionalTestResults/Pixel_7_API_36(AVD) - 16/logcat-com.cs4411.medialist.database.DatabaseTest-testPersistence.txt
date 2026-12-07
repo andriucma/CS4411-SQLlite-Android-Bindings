@@ -1,0 +1,123 @@
+12-06 20:18:13.300  5536  5553 I TestRunner: started: testPersistence(com.cs4411.medialist.database.DatabaseTest)
+12-06 20:18:13.349  5536  5553 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-06 20:18:13.455  1361  1361 D WearableService: Creating wearable service asynchronously.
+12-06 20:18:13.463  1361  1646 D WearableService: onGetService: waiting for onCreate to be completed.
+12-06 20:18:13.466  1361  1456 I Wear_Controller: Wearable module requires a companion app to be installed.
+12-06 20:18:13.466  1361  1456 I WearableService: onCreate: Wearable Services not starting. Wear is not available on this device.
+12-06 20:18:13.468  1361  1646 W WearableService: onGetService: Wear is not available on this device.
+12-06 20:18:13.507  1580  3049 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@98fd4b2[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-06 20:18:13.509  1580  3049 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@98fd4b2[Locked by thread binder:1580_4]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-06 20:18:13.509  1580  3049 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@98fd4b2[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-06 20:18:13.537   494  5567 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10161 0}
+12-06 20:18:13.537   494  5568 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-06 20:18:13.538   494  5569 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-06 20:18:13.542  5252  5556 I oid.apps.photos: AssetManager2(0x7961c1466c78) locale list changing from [] to [en-US]
+12-06 20:18:13.552  5252  5556 I oid.apps.photos: Waiting for a blocking GC ClassLinker
+12-06 20:18:13.571  5252  5556 I oid.apps.photos: WaitForGcToComplete blocked ClassLinker on Background for 18.723ms
+12-06 20:18:13.575  5252  5556 I oid.apps.photos: AssetManager2(0x7961c146c3f8) locale list changing from [] to [en-US]
+12-06 20:18:13.576  5252  5556 I oid.apps.photos: AssetManager2(0x7961c146cd58) locale list changing from [] to [en-US]
+12-06 20:18:13.597  5252  5570 I FA      : App measurement disabled via the manifest
+12-06 20:18:13.598  5252  5570 I FA      : App measurement initialized, version: 131000
+12-06 20:18:13.598  5252  5570 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-06 20:18:13.598  5252  5570 I FA      : To enable faster debug mode event logging run:
+12-06 20:18:13.598  5252  5570 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.photos
+12-06 20:18:13.609   494  5569 I resolv  : res_nsend: used send_dg 182 terrno: 0
+12-06 20:18:13.609   494  5569 I resolv  : doQuery: rcode=0, ancount=8, return value=182
+12-06 20:18:13.611   494  5568 I resolv  : res_nsend: used send_dg 278 terrno: 0
+12-06 20:18:13.612   494  5568 I resolv  : doQuery: rcode=0, ancount=8, return value=278
+12-06 20:18:13.612  1757  1757 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-06 20:18:13.612  1757  1757 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-06 20:18:13.690  1361  1646 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-06 20:18:13.692  5252  5565 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-06 20:18:13.692  5252  5565 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+12-06 20:18:13.692  5252  5565 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+12-06 20:18:13.692  5252  5565 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-06 20:18:13.692  5252  5565 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-06 20:18:13.698  5252  5565 D nativeloader: Configuring product-clns-10 for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=36, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-06 20:18:13.698  1125  1379 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-06 20:18:13.711  5252  5574 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#com.google.android.apps.photos, using defaults.
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: Failed to get service from broker.
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3340)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Parcel.createException(Parcel.java:3324)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Parcel.readException(Parcel.java:3307)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Parcel.readException(Parcel.java:3249)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at aywi.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at ayup.z(:com.google.android.gms@252635038@25.26.35 (260800-783060121):143)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at aybo.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):42)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Handler.handleCallback(Handler.java:995)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at cirt.mw(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at cirt.dispatchMessage(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.Looper.loop(Looper.java:338)
+12-06 20:18:13.717  5252  5575 E GoogleApiManager: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-06 20:18:13.724  5252  5565 D nativeloader: Load /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so using class loader ns product-clns-10 (caller=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk): ok
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: Failed to register com.google.android.gms.providerinstaller#com.google.android.apps.photos
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: fkfh: 17: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null}
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at fkfj.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggap.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggar.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):130)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggaz.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggaz.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):99)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggaz.r(:com.google.android.gms@252635038@25.26.35 (260800-783060121):17)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at fcog.hJ(:com.google.android.gms@252635038@25.26.35 (260800-783060121):35)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at eqsv.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):12)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ggcy.execute(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at eqsw.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):18)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at eqtl.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):36)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at eqtn.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):25)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at axyx.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):9)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at aybm.q(:com.google.android.gms@252635038@25.26.35 (260800-783060121):48)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at aybm.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):10)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at aybm.g(:com.google.android.gms@252635038@25.26.35 (260800-783060121):185)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at aybm.onConnectionFailed(:com.google.android.gms@252635038@25.26.35 (260800-783060121):2)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at aybo.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at android.os.Handler.handleCallback(Handler.java:995)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at cirt.mw(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at cirt.dispatchMessage(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at android.os.Looper.loop(Looper.java:338)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: Caused by: axxl: 17: API: Phenotype.API is not available on this device. Connection failed with: ConnectionResult{statusCode=DEVELOPER_ERROR, resolution=null, message=null}
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at ayub.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):15)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at axza.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	at axyx.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):5)
+12-06 20:18:13.726  5252  5573 W FlagRegistrar: 	... 12 more
+12-06 20:18:13.727  5252  5565 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 315 native methods...
+12-06 20:18:13.738  5252  5565 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-06 20:18:13.738  5252  5565 I oid.apps.photos: Waiting for a blocking GC ClassLinker
+12-06 20:18:13.750  5252  5565 I oid.apps.photos: WaitForGcToComplete blocked ClassLinker on Background for 11.342ms
+12-06 20:18:14.382   494  5579 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10146 0}
+12-06 20:18:14.383   494  5580 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-06 20:18:14.384   494  5581 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-06 20:18:14.472   494  5581 I resolv  : res_nsend: used send_dg 161 terrno: 0
+12-06 20:18:14.472   494  5581 I resolv  : doQuery: rcode=0, ancount=7, return value=161
+12-06 20:18:14.473   494  5580 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-06 20:18:14.473   494  5580 I resolv  : doQuery: rcode=0, ancount=5, return value=177
+12-06 20:18:15.980   732   913 D WifiClientModeImpl[13834:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=24 freq=2437 RxLinkSpeed=2
+12-06 20:18:15.980   732   913 D WifiDataStall: tx tput in kbps: 37000
+12-06 20:18:15.980   732   913 D WifiDataStall: rx tput in kbps: 37000
+12-06 20:18:15.980   732   913 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-06 20:18:15.981   732   913 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-06 20:18:15.981   732   913 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 991717669 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-06 20:18:15.981   732   913 D WifiScoreCard: txRate: 9 txSpeed: 24
+12-06 20:18:15.981   732   913 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1575422417 RSSI -50 txSpeed 24
+12-06 20:18:15.981   732   913 D WifiClientModeImpl[13834:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=24 tx=8.8, 0.0, 0.0 rx=8.8 bcn=0 [on:0 tx:0 rx:0 period:3016] from screen [on:0 period:1309966253] score=60
+12-06 20:18:17.411   732   919 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-06 20:18:17.411   732   919 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-06 20:18:17.411   732   919 D InetDiagMessage: Destroyed live tcp sockets for uids={10158} in 1ms
+12-06 20:18:17.411   732   919 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-06 20:18:17.411   732   919 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-06 20:18:17.411   732   919 D InetDiagMessage: Destroyed live tcp sockets for uids={20158} in 0ms
+12-06 20:18:17.533  1361  1361 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-06 20:18:18.080  5536  5553 I TestRunner: finished: testPersistence(com.cs4411.medialist.database.DatabaseTest)

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.cs4411.medialist.database.DatabaseTest" tests="10" failures="0" errors="0" skipped="0" time="30.673" timestamp="2026-12-05T04:29:15" hostname="localhost">
+  <properties>
+    <property name="device" value="Pixel_7_API_36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="testPersistence" classname="com.cs4411.medialist.database.DatabaseTest" time="4.769" />
+  <testcase name="testAccountIsolation" classname="com.cs4411.medialist.database.DatabaseTest" time="4.273" />
+  <testcase name="testWatchedCheckConstraint" classname="com.cs4411.medialist.database.DatabaseTest" time="2.171" />
+  <testcase name="testWatchlistCRUD" classname="com.cs4411.medialist.database.DatabaseTest" time="2.125" />
+  <testcase name="testAuthentication" classname="com.cs4411.medialist.database.DatabaseTest" time="6.035" />
+  <testcase name="testDatabaseIntegrity" classname="com.cs4411.medialist.database.DatabaseTest" time="0.032" />
+  <testcase name="testForeignKeyConstraints" classname="com.cs4411.medialist.database.DatabaseTest" time="2.192" />
+  <testcase name="testDuplicateUsername" classname="com.cs4411.medialist.database.DatabaseTest" time="4.365" />
+  <testcase name="testCascadeDelete" classname="com.cs4411.medialist.database.DatabaseTest" time="2.046" />
+  <testcase name="testTransactionRollback" classname="com.cs4411.medialist.database.DatabaseTest" time="2.071" />
+</testsuite>

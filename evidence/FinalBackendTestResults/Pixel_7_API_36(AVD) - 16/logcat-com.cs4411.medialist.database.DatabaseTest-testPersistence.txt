@@ -1,0 +1,111 @@
+12-04 23:28:44.158  4186  4205 I TestRunner: started: testPersistence(com.cs4411.medialist.database.DatabaseTest)
+12-04 23:28:44.187  1520  1786 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.188  1520  1786 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread fg]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.188  1520  1786 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.191  1520  1703 I MediaApplication: PhotoPickerSettingsActivity is now enabled
+12-04 23:28:44.194  1520  1703 I SyncWorkManager: Scheduling periodic proactive syncs
+12-04 23:28:44.205  1520  1703 I SyncWorkManager: Scheduling periodic picker album data resets
+12-04 23:28:44.209  1520  1703 I MediaProvider: Changed PhotoPickerGetContentActivity component state to STATE_ENABLED ( 1 )
+12-04 23:28:44.210  1520  1780 D WM-GreedyScheduler: Ignoring {WorkSpec: 2fec9f74-c770-4416-9992-47312291b157}. Requires device idle.
+12-04 23:28:44.210  1520  1780 D WM-GreedyScheduler: Ignoring {WorkSpec: 58597e07-5ceb-4986-a775-87ea7c3a21ee}. Requires device idle.
+12-04 23:28:44.218  3029  3029 I oid.photopicker: AssetManager2(0x73e92228b118) locale list changing from [] to [en-US]
+12-04 23:28:44.218  1520  1703 I MediaProvider: Changed PhotoPickerActivity component state to STATE_ENABLED ( 1 )
+12-04 23:28:44.219  1520  1703 I MediaProvider: Changed PhotoPickerUserSelectActivity component state to STATE_ENABLED ( 1 )
+12-04 23:28:44.222  4186  4205 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-04 23:28:44.223  1520  1703 I TranscodeHelper: Empty transcode compat stale
+12-04 23:28:44.225  1520  1703 I TranscodeHelper: Parsed 0 packages from resource
+12-04 23:28:44.225  1520  1703 I TranscodeHelper: Parsed 8 packages from device config
+12-04 23:28:44.225  1520  1703 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.225  1520  1703 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.228  1520  1703 D CloudProviderUtils: Available CloudMediaProvider-s: [CloudProviderInfo{authority='com.google.android.apps.photos.cloudpicker', pkg='com.google.android.apps.photos', uid=10161}]
+12-04 23:28:44.228  1520  1703 I PickerSyncController: Only 1 cloud provider found, hence com.google.android.apps.photos.cloudpicker is the default
+12-04 23:28:44.229  1520  1703 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.229  1520  1703 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.229  1520  1703 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.229  1520  1703 D PickerSyncController: Initialized cloud provider to: com.google.android.apps.photos.cloudpicker
+12-04 23:28:44.229  1520  1703 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.229  1308  4119 I PlatformConfigurator: updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-04 23:28:44.234  3029  3029 D PhotopickerDeviceConfigReceiver: onReceive: will evaluate Photopicker components with new DeviceConfig.
+12-04 23:28:44.234  3029  3029 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-04 23:28:44.234  3029  3029 D PhotopickerDeviceConfigReceiver: Setting true state for com.android.photopicker.MainActivity
+12-04 23:28:44.235  3029  3029 D PhotopickerDeviceConfigReceiver: Setting true state for com.android.photopicker.PhotopickerGetContentActivity
+12-04 23:28:44.236  3029  3029 D PhotopickerDeviceConfigReceiver: Setting true state for com.android.photopicker.PhotopickerUserSelectActivity
+12-04 23:28:44.487   712   733 I system_server: Background concurrent mark compact GC freed 30MB AllocSpace bytes, 40(1300KB) LOS objects, 44% free, 30MB/54MB, paused 545us,958us total 177.115ms
+12-04 23:28:44.493   233   233 I lowmemorykiller: lmkd data connection established
+12-04 23:28:44.533   233   233 I lowmemorykiller: Wakeup counter is reset from 168 to 0
+12-04 23:28:44.533   233   233 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-04 23:28:44.533   233   233 I lowmemorykiller: Properties reinitilized
+12-04 23:28:44.533  4211  4211 I lowmemorykiller: lmkd updated properties successfully
+12-04 23:28:44.534   233   233 I lowmemorykiller: lmkd data connection dropped
+12-04 23:28:44.534   233   233 I lowmemorykiller: closing lmkd data connection
+12-04 23:28:44.631  1520  1786 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.631  1520  1786 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread fg]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.631  1520  1703 I MediaApplication: PhotoPickerSettingsActivity is now enabled
+12-04 23:28:44.631  1520  1786 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.631  1520  1703 I TranscodeHelper: Empty transcode compat stale
+12-04 23:28:44.634  1520  1703 I TranscodeHelper: Parsed 0 packages from resource
+12-04 23:28:44.634  1520  1703 I TranscodeHelper: Parsed 8 packages from device config
+12-04 23:28:44.638  1520  1703 I MediaProvider: Changed PhotoPickerGetContentActivity component state to STATE_ENABLED ( 1 )
+12-04 23:28:44.639  3029  3029 D PhotopickerDeviceConfigReceiver: onReceive: will evaluate Photopicker components with new DeviceConfig.
+12-04 23:28:44.640  1520  1703 I MediaProvider: Changed PhotoPickerActivity component state to STATE_ENABLED ( 1 )
+12-04 23:28:44.640  1520  1703 I MediaProvider: Changed PhotoPickerUserSelectActivity component state to STATE_ENABLED ( 1 )
+12-04 23:28:44.641  1520  1703 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.642  1520  1703 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.643  1520  1703 D CloudProviderUtils: Available CloudMediaProvider-s: [CloudProviderInfo{authority='com.google.android.apps.photos.cloudpicker', pkg='com.google.android.apps.photos', uid=10161}]
+12-04 23:28:44.643  3029  3029 D PhotopickerDeviceConfigReceiver: Setting true state for com.android.photopicker.MainActivity
+12-04 23:28:44.643  1520  1703 I PickerSyncController: Only 1 cloud provider found, hence com.google.android.apps.photos.cloudpicker is the default
+12-04 23:28:44.643  1520  1703 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.643  1520  1703 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.643  1520  1703 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.643  1520  1703 D PickerSyncController: Initialized cloud provider to: com.google.android.apps.photos.cloudpicker
+12-04 23:28:44.643  1520  1703 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@30f8d27[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-04 23:28:44.644  1520  1703 I SyncWorkManager: Scheduling periodic proactive syncs
+12-04 23:28:44.645  3029  3029 D PhotopickerDeviceConfigReceiver: Setting true state for com.android.photopicker.PhotopickerGetContentActivity
+12-04 23:28:44.646  3029  3029 D PhotopickerDeviceConfigReceiver: Setting true state for com.android.photopicker.PhotopickerUserSelectActivity
+12-04 23:28:44.647  1520  1703 I SyncWorkManager: Scheduling periodic picker album data resets
+12-04 23:28:44.651  1520  1780 D WM-GreedyScheduler: Ignoring {WorkSpec: 2fec9f74-c770-4416-9992-47312291b157}. Requires device idle.
+12-04 23:28:44.651  1520  1780 D WM-GreedyScheduler: Ignoring {WorkSpec: 58597e07-5ceb-4986-a775-87ea7c3a21ee}. Requires device idle.
+12-04 23:28:44.674   481   529 I netd    : tetherGetStats() -> {[]} <6.94ms>
+12-04 23:28:44.845   712   733 I system_server: Background concurrent mark compact GC freed 28MB AllocSpace bytes, 2(52KB) LOS objects, 43% free, 31MB/55MB, paused 545us,3.609ms total 109.134ms
+12-04 23:28:45.284   712   733 I system_server: Background concurrent mark compact GC freed 36MB AllocSpace bytes, 3(108KB) LOS objects, 43% free, 31MB/55MB, paused 925us,871us total 154.807ms
+12-04 23:28:45.294   712   712 D SdkSandboxManager: Property sdksandbox_next_activity_allowlist is empty.
+12-04 23:28:45.294   712   712 D SdkSandboxManager: Property sdksandbox_next_contentprovider_allowlist is empty.
+12-04 23:28:45.294   712   712 D SdkSandboxManager: Property sdksandbox_activity_allowlist_per_targetSdkVersion is empty.
+12-04 23:28:45.294   712   712 D SdkSandboxManager: Property contentprovider_allowlist_per_targetSdkVersion is empty.
+12-04 23:28:45.294   712   712 D SdkSandboxManager: Property services_allowlist_per_targetSdkVersion is empty.
+12-04 23:28:45.404   484   484 W Zygote  : forkRepeatedly terminated due to non-simple command
+12-04 23:28:45.404   484   484 D Zygote  : mbuffer starts with 1 , nice name is , mEnd = 35, mNext = 35, mLinesLeft = 0, mFd = 6
+12-04 23:28:45.482  1308  4119 I PlatformConfigurator: updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-04 23:28:46.172  1088  1340 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-04 23:28:46.387  1308  2633 I FusedOrientationManager: Registering orientation client. [CONTEXT service_id=6 ]
+12-04 23:28:46.390  1036  4223 D android.hardware.gnss-service.ranchu: GnssHwConn:workerThread:70
+12-04 23:28:46.406   712   877 I WifiScanningService: Registering listener= android.net.wifi.IWifiScannerListener$Stub$Proxy@434e18d uid=10146 packageName=com.google.android.gms workSource=WorkSource{10146}
+12-04 23:28:46.406   712   877 I WifiScanningService: register scan listener: ClientInfo[uid=10146, package=com.google.android.gms, attributionTag=fused_location_provider, android.net.wifi.IWifiScannerListener$Stub$Proxy@434e18d] AttributionTag fused_location_provider
+12-04 23:28:46.406   712   877 I WifiScanningService: registerScanListener: ClientInfo[uid=10146, package=com.google.android.gms, attributionTag=fused_location_provider, android.net.wifi.IWifiScannerListener$Stub$Proxy@434e18d]
+12-04 23:28:46.407   712   877 D WifiScanningService: replySucceeded onSuccess
+12-04 23:28:46.413   712   873 D WifiClientModeImpl[12058:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=1 freq=2437 RxLinkSpeed=2
+12-04 23:28:46.413   712   873 D WifiDataStall: tx tput in kbps: 37000
+12-04 23:28:46.413   712   873 D WifiDataStall: rx tput in kbps: 37000
+12-04 23:28:46.413   712   873 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:28:46.413   712   873 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:28:46.415   712   873 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 991717669 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-04 23:28:46.415   712   873 D WifiScoreCard: txRate: 1 txSpeed: 1
+12-04 23:28:46.415   712   873 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1575422417 RSSI -50 txSpeed -1
+12-04 23:28:46.415   712   873 D WifiClientModeImpl[12058:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=1 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3006] from screen [on:0 period:1148596687] score=60
+12-04 23:28:47.136  1036  4223 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-04 23:28:47.139  1036  4223 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-04 23:28:47.139  1036  4223 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-04 23:28:47.139  1036  4223 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-04 23:28:47.707   712   762 I WifiService: isFeatureSupported uid=1000 returns [WIFI_FEATURE_INFRA, WIFI_FEATURE_P2P, WIFI_FEATURE_MOBILE_HOTSPOT, WIFI_FEATURE_WPA3_SAE, WIFI_FEATURE_WPA3_SUITE_B, WIFI_FEATURE_OWE, WIFI_FEATURE_DPP, WIFI_FEATURE_AP_RAND_MAC, WIFI_FEATURE_MBO, WIFI_FEATURE_FILS_SHA256, WIFI_FEATURE_FILS_SHA384, WIFI_FEATURE_SAE_PK, WIFI_FEATURE_DPP_ENROLLEE_RESPONDER, WIFI_FEATURE_PASSPOINT_TERMS_AND_CONDITIONS, WIFI_FEATURE_WFD_R2, WIFI_FEATURE_DECORATED_IDENTITY, WIFI_FEATURE_TRUST_ON_FIRST_USE, WIFI_FEATURE_SET_TLS_MINIMUM_VERSION, WIFI_FEATURE_TLS_V1_3, WIFI_FEATURE_WEP, WIFI_FEATURE_WPA_PERSONAL]
+12-04 23:28:48.138  1036  4223 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-04 23:28:48.141  1036  4223 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-04 23:28:48.141  1036  4223 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-04 23:28:48.141  1036  4223 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-04 23:28:48.988  4186  4205 I TestRunner: finished: testPersistence(com.cs4411.medialist.database.DatabaseTest)

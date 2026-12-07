@@ -1,6 +1,0 @@
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/report/catalog_action_query_plan.pdf}
-\caption{Schematic of the recorded single-genre ACTION query plans. The arrows follow the listing order in SQLite's \texttt{EXPLAIN QUERY PLAN} output. Before, the membership lookup is correlated with the movie scan. After, the reverse covering index supplies movie IDs for primary-key lookups. Both plans use a temporary B-tree for sorting.}
-\label{fig:catalog-action-query-plan}
-\end{figure}

@@ -1,0 +1,2 @@
+12-06 20:18:25.196  5536  5553 I TestRunner: started: testWatchlistCRUD(com.cs4411.medialist.database.DatabaseTest)
+12-06 20:18:27.491  5536  5553 I TestRunner: finished: testWatchlistCRUD(com.cs4411.medialist.database.DatabaseTest)

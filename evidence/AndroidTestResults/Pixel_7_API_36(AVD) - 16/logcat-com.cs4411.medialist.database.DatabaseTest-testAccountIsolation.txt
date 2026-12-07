@@ -1,0 +1,56 @@
+12-04 23:20:45.341  5102  5123 I TestRunner: started: testAccountIsolation(com.cs4411.medialist.database.DatabaseTest)
+12-04 23:20:45.823   482   532 I netd    : tetherGetStats() -> {[]} <0.21ms>
+12-04 23:20:46.381  1112  1342 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-04 23:20:47.875   712   867 D WifiClientModeImpl[12870:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=2 freq=2437 RxLinkSpeed=2
+12-04 23:20:47.875   712   867 D WifiDataStall: tx tput in kbps: 37000
+12-04 23:20:47.875   712   867 D WifiDataStall: rx tput in kbps: 37000
+12-04 23:20:47.875   712   867 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-04 23:20:47.876   712   867 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-04 23:20:47.876   712   867 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 991717669 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-04 23:20:47.876   712   867 D WifiScoreCard: txRate: 3 txSpeed: 2
+12-04 23:20:47.876   712   867 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1575422417 RSSI -50 txSpeed -1
+12-04 23:20:47.876   712   867 D WifiClientModeImpl[12870:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=2 tx=2.2, 0.0, 0.0 rx=2.1 bcn=0 [on:0 tx:0 rx:0 period:3004] from screen [on:0 period:1148118148] score=60
+12-04 23:20:48.510   712   874 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-04 23:20:48.510   712   874 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-04 23:20:48.511   712   874 D InetDiagMessage: Destroyed live tcp sockets for uids={10161} in 1ms
+12-04 23:20:48.850  1656  2248 E fcqb    : (REDACTED) Trace %s timed out after %d ms. Complete trace: %s
+12-04 23:20:48.850  1656  2248 E fcqb    : fcrl:
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.Read ContextTriggerStore(Started After:1)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.Get ContextTriggerStore(Started After:1)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.handleBroadcast(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.Broadcast to com.google.android.libraries.assistant.contexttrigger.impl.ContextTriggerBroadcastReceiver_Receiver android.intent.action.BOOT_COMPLETED(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : (REDACTED) Trace %s timed out after %d ms. Complete trace: %s
+12-04 23:20:48.850  1656  2248 E fcqb    : fcrl:
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.getLabsUserState(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.CompleteServerClient#fetchSuggestionsInternal(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.CompleteServerSuggestSource#fetchAndCacheSuggestions(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.CompleteServerSuggestSource getSuggestions(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.CompleteServerSuggestSource#getSuggestions(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.OneSearchSuggestionsProvider#getSuggestions(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.OneSearchSuggestionServerImpl#getSuggestions(Started After:0)
+12-04 23:20:48.850  1656  2248 E fcqb    : 	at tk_trace.com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.OneSearchSuggest/GetSuggestions(Started After:0)
+12-04 23:20:48.851  1656  2063 E fcqb    : (REDACTED) Trace %s timed out after %d ms. Complete trace: %s
+12-04 23:20:48.851  1656  2063 E fcqb    : fcrl:
+12-04 23:20:48.851  1656  2063 E fcqb    : 	at tk_trace.OnOpNotedCallback#onAsyncNoted(Started After:0)
+12-04 23:20:48.851  1656  2248 E fcqb    : (REDACTED) Trace %s timed out after %d ms. Complete trace: %s
+12-04 23:20:48.851  1656  2248 E fcqb    : fcrl:
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.LocationUpdateRequester#isEnabled(Started After:33)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.LocationUpdateRequester#requestOrRemoveLocationUpdates(Started After:33)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.LocationUpdateRequestScheduler#scheduleLocationUpdateRequest(Started After:33)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.LocationUpdateApplicationStartupListener#onApplicationStartup(Started After:3)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.LocationUpdateApplicationStartupListener(Started After:3)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.Startup Listeners(Started After:2)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.Application.onCreate(Started After:2)
+12-04 23:20:48.851  1656  2248 E fcqb    : 	at tk_trace.Application creation(Started After:0)
+12-04 23:20:49.188   712   874 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-04 23:20:49.188   712   874 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-04 23:20:49.188   712   874 D InetDiagMessage: Destroyed live tcp sockets for uids={10104} in 1ms
+12-04 23:20:49.239   482   532 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-04 23:20:49.982  5102  5123 I TestRunner: finished: testAccountIsolation(com.cs4411.medialist.database.DatabaseTest)

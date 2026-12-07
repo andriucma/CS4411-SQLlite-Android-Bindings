@@ -1,0 +1,581 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-05T04:24:52.719515900Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 10
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testPersistence"
+    start_time {
+      seconds: 1796444660
+      nanos: 484000000
+    }
+    end_time {
+      seconds: 1796444664
+      nanos: 725000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testPersistence.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testAccountIsolation"
+    start_time {
+      seconds: 1796444664
+      nanos: 758000000
+    }
+    end_time {
+      seconds: 1796444669
+      nanos: 118000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testAccountIsolation.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testWatchedCheckConstraint"
+    start_time {
+      seconds: 1796444669
+      nanos: 122000000
+    }
+    end_time {
+      seconds: 1796444671
+      nanos: 202000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testWatchedCheckConstraint.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testWatchlistCRUD"
+    start_time {
+      seconds: 1796444671
+      nanos: 207000000
+    }
+    end_time {
+      seconds: 1796444673
+      nanos: 276000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testWatchlistCRUD.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testAuthentication"
+    start_time {
+      seconds: 1796444673
+      nanos: 282000000
+    }
+    end_time {
+      seconds: 1796444680
+      nanos: 104000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testAuthentication.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testDatabaseIntegrity"
+    start_time {
+      seconds: 1796444680
+      nanos: 109000000
+    }
+    end_time {
+      seconds: 1796444680
+      nanos: 120000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testDatabaseIntegrity.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testForeignKeyConstraints"
+    start_time {
+      seconds: 1796444680
+      nanos: 125000000
+    }
+    end_time {
+      seconds: 1796444682
+      nanos: 518000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testForeignKeyConstraints.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testDuplicateUsername"
+    start_time {
+      seconds: 1796444682
+      nanos: 522000000
+    }
+    end_time {
+      seconds: 1796444687
+      nanos: 452000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testDuplicateUsername.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testCascadeDelete"
+    start_time {
+      seconds: 1796444687
+      nanos: 456000000
+    }
+    end_time {
+      seconds: 1796444689
+      nanos: 530000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testCascadeDelete.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "DatabaseTest"
+    test_package: "com.cs4411.medialist.database"
+    test_method: "testTransactionRollback"
+    start_time {
+      seconds: 1796444689
+      nanos: 535000000
+    }
+    end_time {
+      seconds: 1796444691
+      nanos: 825000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\logcat-com.cs4411.medialist.database.DatabaseTest-testTransactionRollback.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\androidTest-results\\connected\\debug\\Pixel_7_API_36(AVD) - 16\\testlog\\test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

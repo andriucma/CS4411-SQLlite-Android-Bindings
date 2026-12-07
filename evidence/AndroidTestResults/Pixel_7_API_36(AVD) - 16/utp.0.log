@@ -1,0 +1,49 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.cs4411.medialist"
+    test_package: "com.cs4411.medialist.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.cs4411.medialist/additional_test_output"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\apk\\debug\\app-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "C:\\Users\\maxim\\Projects\\CS4411-SQLlite-Android-Bindings\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+instrumentation_target_package_id: "com.cs4411.medialist"
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings\app\build\outputs\apk\debug\app-debug.apk] on device emulator-5554.
+INFO: Installing [C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.cs4411.medialist/additional_test_output to C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings\app\build\outputs\connected_android_test_additional_output\debugAndroidTest\connected\Pixel_7_API_36(AVD) - 16
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.cs4411.medialist for device emulator-5554.
+INFO: Uninstalling com.cs4411.medialist.test for device emulator-5554.
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testPersistence: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testAccountIsolation: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testWatchedCheckConstraint: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testWatchlistCRUD: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testAuthentication: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testDatabaseIntegrity: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testForeignKeyConstraints: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testDuplicateUsername: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testCascadeDelete: PASSED
+INFO: Execute com.cs4411.medialist.database.DatabaseTest.testTransactionRollback: PASSED

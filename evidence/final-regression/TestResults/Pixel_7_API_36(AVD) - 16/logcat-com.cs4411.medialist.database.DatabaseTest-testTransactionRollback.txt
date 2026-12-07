@@ -1,0 +1,2 @@
+12-06 20:44:49.554  6267  6282 I TestRunner: started: testTransactionRollback(com.cs4411.medialist.database.DatabaseTest)
+12-06 20:44:51.710  6267  6282 I TestRunner: finished: testTransactionRollback(com.cs4411.medialist.database.DatabaseTest)

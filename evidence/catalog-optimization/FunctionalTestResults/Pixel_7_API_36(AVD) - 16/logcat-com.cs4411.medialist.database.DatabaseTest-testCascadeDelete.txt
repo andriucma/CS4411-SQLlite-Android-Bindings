@@ -1,0 +1,2 @@
+12-06 20:18:40.680  5536  5553 I TestRunner: started: testCascadeDelete(com.cs4411.medialist.database.DatabaseTest)
+12-06 20:18:43.035  5536  5553 I TestRunner: finished: testCascadeDelete(com.cs4411.medialist.database.DatabaseTest)

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.cs4411.medialist.database.DatabaseTest" tests="14" failures="0" errors="0" skipped="0" time="33.375" timestamp="2026-12-07T01:18:47" hostname="localhost">
+  <properties>
+    <property name="device" value="Pixel_7_API_36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="testPersistence" classname="com.cs4411.medialist.database.DatabaseTest" time="4.73" />
+  <testcase name="testAccountIsolation" classname="com.cs4411.medialist.database.DatabaseTest" time="4.761" />
+  <testcase name="testWatchedCheckConstraint" classname="com.cs4411.medialist.database.DatabaseTest" time="2.333" />
+  <testcase name="testWatchlistCRUD" classname="com.cs4411.medialist.database.DatabaseTest" time="2.302" />
+  <testcase name="testAuthentication" classname="com.cs4411.medialist.database.DatabaseTest" time="6.599" />
+  <testcase name="testDatabaseIntegrity" classname="com.cs4411.medialist.database.DatabaseTest" time="0.027" />
+  <testcase name="testForeignKeyConstraints" classname="com.cs4411.medialist.database.DatabaseTest" time="2.175" />
+  <testcase name="testDuplicateUsername" classname="com.cs4411.medialist.database.DatabaseTest" time="4.391" />
+  <testcase name="testCascadeDelete" classname="com.cs4411.medialist.database.DatabaseTest" time="2.354" />
+  <testcase name="testTransactionRollback" classname="com.cs4411.medialist.database.DatabaseTest" time="2.437" />
+  <testcase name="upgradeFromVersionOne" classname="com.cs4411.medialist.database.CatalogMigrationTest" time="0.079" />
+  <testcase name="upgradeFromVersionTwoPreservesUserData" classname="com.cs4411.medialist.database.CatalogMigrationTest" time="0.107" />
+  <testcase name="freshInstallation" classname="com.cs4411.medialist.database.CatalogMigrationTest" time="0.079" />
+  <testcase name="searchMatchesOriginalOnInstalledCatalog" classname="com.cs4411.medialist.CatalogOptimizationTest" time="0.387" />
+</testsuite>

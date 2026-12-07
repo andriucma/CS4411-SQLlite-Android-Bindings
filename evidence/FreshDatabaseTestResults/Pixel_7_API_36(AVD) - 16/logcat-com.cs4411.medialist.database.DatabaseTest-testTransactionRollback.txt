@@ -1,0 +1,58 @@
+12-04 23:24:49.348  3713  3734 I TestRunner: started: testTransactionRollback(com.cs4411.medialist.database.DatabaseTest)
+12-04 23:24:49.799  1556  2746 I IPCThreadState: oneway function results for code 2 on binder at 0x73ea422d62c0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-04 23:24:49.826   481   529 I netd    : tetherGetStats() -> {[]} <0.43ms>
+12-04 23:24:51.547   712   873 D WifiNetworkSelector: Current connected network: 0
+12-04 23:24:51.547   712   873 V WifiConnectivityManager: No full band scan because current network is sufficient
+12-04 23:24:51.547   712   873 V WifiConnectivityManager: schedulePeriodicScanTimer intervalMs 80000
+12-04 23:24:51.547   712   877 I WifiScanningService: Registering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@a78a213 uid=1000 packageName=null workSource=WorkSource{1000}
+12-04 23:24:51.547   712   877 I WifiScanningService: start scan: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@a78a213] package null AttributionTag null
+12-04 23:24:51.548   712   877 I WifiScanningService: addSingleScanRequest: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@a78a213],WorkSource{1010}, ScanSettings {  type:HIGH ACCURACY band:unspecified ignoreLocationSettings:false period:0 reportEvents:3 numBssidsPerScan:0 maxScansToCache:0 rnrSetting:2 6GhzPscOnlyEnabled:false channels:[ 2437  ]  }
+12-04 23:24:51.548   712   877 D WifiScanningService: replySucceeded onSuccess
+12-04 23:24:51.552   958   958 D wpa_supplicant: nl80211: Drv Event 33 (NL80211_CMD_TRIGGER_SCAN) received for wlan0
+12-04 23:24:51.553   958   958 D wpa_supplicant: wlan0: nl80211: Scan trigger
+12-04 23:24:51.553   958   958 D wpa_supplicant: wlan0: Event SCAN_STARTED (47) received
+12-04 23:24:51.553   958   958 D wpa_supplicant: wlan0: External program started a scan
+12-04 23:24:51.601   958   958 D wpa_supplicant: nl80211: Drv Event 34 (NL80211_CMD_NEW_SCAN_RESULTS) received for wlan0
+12-04 23:24:51.601   958   958 D wpa_supplicant: wlan0: nl80211: New scan results available
+12-04 23:24:51.601   958   958 D wpa_supplicant: nl80211: Scan probed for SSID ''
+12-04 23:24:51.601   958   958 D wpa_supplicant: nl80211: Scan included frequencies: 2437
+12-04 23:24:51.601   958   958 D wpa_supplicant: wlan0: Event SCAN_RESULTS (3) received
+12-04 23:24:51.601   958   958 D wpa_supplicant: nl80211: Received scan results (1 BSSes)
+12-04 23:24:51.601   958   958 D wpa_supplicant: nl80211: Scan results indicate BSS status with 02:15:b2:00:00:01 as associated
+12-04 23:24:51.601   958   958 D wpa_supplicant: wlan0: BSS: Start scan result update 5
+12-04 23:24:51.601   958   958 D wpa_supplicant: BSS: last_scan_res_used=1/32
+12-04 23:24:51.601   958   958 D wpa_supplicant: wlan0: New scan results available (own=0 ext=1)
+12-04 23:24:51.601   958   958 D wpa_supplicant: wlan0: Do not use results from externally requested scan operation for network selection
+12-04 23:24:51.601   958   958 D wpa_supplicant: p2p-dev-wlan0: Updating scan results from sibling
+12-04 23:24:51.601   958   958 D wpa_supplicant: nl80211: Received scan results (1 BSSes)
+12-04 23:24:51.601   958   958 D wpa_supplicant: p2p-dev-wlan0: BSS: Start scan result update 5
+12-04 23:24:51.601   958   958 D wpa_supplicant: BSS: last_scan_res_used=1/32
+12-04 23:24:51.601   958   958 D wpa_supplicant: p2p-dev-wlan0: New scan results available (own=0 ext=1)
+12-04 23:24:51.601   958   958 D wpa_supplicant: p2p-dev-wlan0: Do not use results from externally requested scan operation for network selection
+12-04 23:24:51.602   712  2059 D WifiNl80211Manager: Scan result ready event
+12-04 23:24:51.602   712  2059 D WifiNative: Scan result ready event
+12-04 23:24:51.603   712   877 D WifiNl80211Manager: get 1 scan results from wificond
+12-04 23:24:51.603   712   877 D WifiNative: get 1 scan results from wificond
+12-04 23:24:51.603   712   877 I WifiScanningService: singleScanResults: ClientInfo[uid=1000, package=null, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@a78a213],results=1
+12-04 23:24:51.603   712   877 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@bc0823c],results=1
+12-04 23:24:51.603   712   877 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@f7ddd60],results=1
+12-04 23:24:51.604   712   877 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@1b8a66b],results=1
+12-04 23:24:51.604   712   877 I WifiScanningService: singleScanResults listener: ClientInfo[uid=10146, package=com.google.android.gms, attributionTag=network_location_provider, android.net.wifi.IWifiScannerListener$Stub$Proxy@5988b9a],results=1
+12-04 23:24:51.604   712   877 I WifiScanningService: Unregistering listener= com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@a78a213 uid=1000 packageName=null workSource=WorkSource{1000}
+12-04 23:24:51.606  1308  2581 I WifiScanner: onFullResults
+12-04 23:24:51.606   712   873 D WifiScanRequestProxy: Scan results received
+12-04 23:24:51.606   712   873 D WifiScanRequestProxy: Received 1 scan results
+12-04 23:24:51.607   712   873 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-04 23:24:51.607   712   873 V WifiConnectivityManager: AllSingleScanListener onResults: start network selection
+12-04 23:24:51.607   712   873 V WifiConfigManager: getSavedNetworkFromScanResult Found "AndroidWifi"NONE for AndroidWifi[[ESS]]
+12-04 23:24:51.608   712   873 D WifiNetworkSelector: Current connected network: 0
+12-04 23:24:51.609   712   873 D WifiNetworkSelector: wlan0: Current connected network already sufficient. Skip network selection.
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog: updateAvailableNetworks: size = 0
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog: mWatchdogFeatureEnabled: true
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog: mWatchdogAllowedToTrigger: true
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog: mRecentAvailableNetworks: 1
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog:  02:15:b2:00:00:01: "AndroidWifi" HasEverConnected: true, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}, Age: 4
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog: mSsidFailureCount:
+12-04 23:24:51.609   712   873 V WifiLastResortWatchdog: "AndroidWifi": 1, HasEverConnected: true, Failures: {Assoc: 0, Auth: 0, Dhcp: 0}
+12-04 23:24:51.609   712   873 V WifiConnectivityManager: AllSingleScanListener:  No candidates
+12-04 23:24:51.621  3713  3734 I TestRunner: finished: testTransactionRollback(com.cs4411.medialist.database.DatabaseTest)

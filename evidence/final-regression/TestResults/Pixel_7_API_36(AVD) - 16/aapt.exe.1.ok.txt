@@ -1,0 +1,32 @@
+EXECUTING: C:\Users\maxim\AppData\Local\Android\Sdk\build-tools\35.0.0\aapt.exe dump badging C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings\app\build\outputs\apk\debug\app-debug.apk
+CURRENT_WORKING_DIRECTORY: C:\Users\maxim\Projects\CS4411-SQLlite-Android-Bindings
+START_TIME: 2026-12-06 20:44:53.417
+START_TIME-NANOS: 2026-12-06 20:44:53.417370000
+ENVIRONMENT:
+
+*****************************************
+STDOUT/STDERR BELOW
+===================
+package: name='com.cs4411.medialist' versionCode='1' versionName='0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+application-label:'Scrim'
+application-icon-160:'res/mipmap-anydpi-v21/ic_scrim.xml'
+application-icon-65534:'res/mipmap-anydpi-v21/ic_scrim.xml'
+application: label='Scrim' icon='res/mipmap-anydpi-v21/ic_scrim.xml'
+application-debuggable
+launchable-activity: name='com.cs4411.medialist.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+other-activities
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '160' '65534'
+===================
+END_TIME: 2026-12-06 20:44:53.450
+END_TIME-NANOS: 2026-12-06 20:44:53.450245700
+DURATION: 32ms
+EXIT CODE: 0

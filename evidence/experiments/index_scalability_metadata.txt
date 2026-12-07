@@ -1,7 +1,0 @@
-﻿SCALEMETA,sqlite_version,3.44.3
-SCALEMETA,source_movies,9825
-SCALEMETA,shuffle_seed,4411
-SCALEMETA,builds,3
-SCALEMETA,warmups,2
-SCALEMETA,trials_per_build,3
-SCALEMETA,id_policy,sequential_ids_from_shuffled_source_repeated_cyclically
