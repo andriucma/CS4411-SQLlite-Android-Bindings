@@ -1,4 +1,4 @@
-"""Build the report figures for the verified Experiment 8 data."""
+"""Build the report figures for Experiment 8."""
 
 import csv
 from pathlib import Path
