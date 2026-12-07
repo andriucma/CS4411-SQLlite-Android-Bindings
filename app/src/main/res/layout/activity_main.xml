@@ -133,6 +133,70 @@
                     android:visibility="gone" />
             </FrameLayout>
 
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clipToPadding="false"
+                android:paddingStart="20dp"
+                android:paddingEnd="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/browse_genres"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/browse_from_year"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/field"
+                    android:hint="@string/from_year"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:minHeight="48dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="@color/cream"
+                    android:textColorHint="@color/muted" />
+
+                <EditText
+                    android:id="@+id/browse_to_year"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/field"
+                    android:hint="@string/to_year"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:minHeight="48dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:textColor="@color/cream"
+                    android:textColorHint="@color/muted" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/browse_count"
                 android:layout_width="match_parent"

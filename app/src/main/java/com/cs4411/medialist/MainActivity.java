@@ -35,6 +35,7 @@ import android.widget.Toast;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
+import com.cs4411.medialist.MovieCatalog.Genre;
 import com.cs4411.medialist.MovieCatalog.HomeSelection;
 import com.cs4411.medialist.MovieCatalog.Movie;
 import com.cs4411.medialist.ScrimNavigation.Destination;
@@ -55,6 +56,7 @@ public final class MainActivity extends Activity {
 
     private enum Auth { LOGIN, REGISTER }
 
+    private record BrowseData(List<Movie> movies, List<Genre> genres) {}
     private record Details(List<String> genres, Movie savedMovie) {}
     private record AuthResult(long accountId, int error) {}
     private record PosterRequest(long movieId, Future<?> task) {}
@@ -76,6 +78,9 @@ public final class MainActivity extends Activity {
     private TextView browseNoResults;
     private EditText browseSearch;
     private View browseSearchClear;
+    private LinearLayout browseGenreRow;
+    private EditText browseFromYear;
+    private EditText browseToYear;
     private View watchlistScreen;
     private ListView watchlistFilms;
     private LinearLayout watchlistStatus;
@@ -92,7 +97,11 @@ public final class MainActivity extends Activity {
     private List<Movie> browseMovies;
     private List<Movie> searchResults;
     private List<Movie> shownBrowseMovies;
+    private List<Genre> browseGenres;
     private String browseQuery = "";
+    private final Set<Long> selectedGenres = new HashSet<>();
+    private Integer fromYear;
+    private Integer toYear;
     private int searchGeneration;
     private HorizontalScrollView popularRail;
     private HorizontalScrollView genreRail;
@@ -141,6 +150,9 @@ public final class MainActivity extends Activity {
         browseNoResults = findViewById(R.id.browse_no_results);
         browseSearch = findViewById(R.id.browse_search);
         browseSearchClear = findViewById(R.id.browse_search_clear);
+        browseGenreRow = findViewById(R.id.browse_genres);
+        browseFromYear = findViewById(R.id.browse_from_year);
+        browseToYear = findViewById(R.id.browse_to_year);
         browseGrid.setOnItemClickListener((parent, view, position, id) -> {
             hideKeyboard();
             openMovie((Movie) parent.getItemAtPosition(position));
@@ -163,6 +175,14 @@ public final class MainActivity extends Activity {
             browsePosition = state.getInt("browse_position");
             browseOffset = state.getInt("browse_offset");
             browseQuery = state.getString("browse_query", "");
+            fromYear = parseYear(state.getString("browse_from_year", ""));
+            toYear = parseYear(state.getString("browse_to_year", ""));
+            long[] savedGenres = state.getLongArray("browse_genres");
+            if (savedGenres != null) {
+                for (long genreId : savedGenres) {
+                    selectedGenres.add(genreId);
+                }
+            }
             if (homeSelection != null) {
                 featuredPage = state.getInt("featured_page");
                 homeScrollPosition = state.getInt("home_scroll");
@@ -232,6 +252,14 @@ public final class MainActivity extends Activity {
         outState.putInt("browse_position", browsePosition);
         outState.putInt("browse_offset", browseOffset);
         outState.putString("browse_query", browseQuery);
+        outState.putString("browse_from_year", fromYear == null ? "" : fromYear.toString());
+        outState.putString("browse_to_year", toYear == null ? "" : toYear.toString());
+        long[] savedGenres = new long[selectedGenres.size()];
+        int next = 0;
+        for (long genreId : selectedGenres) {
+            savedGenres[next++] = genreId;
+        }
+        outState.putLongArray("browse_genres", savedGenres);
         outState.putInt("featured_page", featuredPage);
         outState.putInt("home_scroll", homeScrollPosition);
         outState.putInt("home_rail", homeRailOffset);
@@ -466,8 +494,9 @@ public final class MainActivity extends Activity {
         if (browseMovies == null) {
             int version = screenVersion;
             showLoading();
-            screenTasks.run(catalog::allMovies, movies -> {
-                browseMovies = movies;
+            screenTasks.run(() -> new BrowseData(catalog.allMovies(), catalog.allGenres()), data -> {
+                browseMovies = data.movies();
+                browseGenres = data.genres();
                 if (isCurrent(version)) {
                     render();
                 }
@@ -480,13 +509,125 @@ public final class MainActivity extends Activity {
         }
         scroll.setVisibility(View.GONE);
         browseScreen.setVisibility(View.VISIBLE);
-        if (!browseQuery.isEmpty() && searchResults == null) {
+        if (browseGenreRow.getChildCount() == 0) {
+            addGenreChips();
+        }
+        if (filtering() && searchResults == null) {
             runSearch();
         }
         showBrowseMovies();
     }
 
+    private boolean filtering() {
+        return !browseQuery.isEmpty() || !selectedGenres.isEmpty() || fromYear != null || toYear != null;
+    }
+
+    private static final long ALL_GENRES = -1;
+
+    /**
+     * Adds one chip per genre, after an "All genres" chip. Tapping a genre adds it to
+     * the filter or takes it out again; "All genres" clears the filter.
+     */
+    private void addGenreChips() {
+        addGenreChip(ALL_GENRES, getString(R.string.all_genres));
+        for (Genre genre : browseGenres) {
+            addGenreChip(genre.id(), genre.name());
+        }
+    }
+
+    private void addGenreChip(long genreId, String name) {
+        TextView chip = new TextView(this);
+        chip.setText(name);
+        chip.setTag(genreId);
+        chip.setTextColor(getColorStateList(R.color.watchlist_segment_text));
+        chip.setTextSize(14);
+        chip.setGravity(Gravity.CENTER);
+        chip.setBackgroundResource(R.drawable.filter_chip);
+        chip.setPadding(dp(14), 0, dp(14), 0);
+        chip.setMinHeight(dp(40));
+        chip.setFocusable(true);
+        chip.setSelected(isGenreChipSelected(genreId));
+        chip.setOnClickListener(view -> toggleGenre(genreId));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.setMarginEnd(dp(8));
+        browseGenreRow.addView(chip, params);
+    }
+
+    private boolean isGenreChipSelected(long genreId) {
+        return genreId == ALL_GENRES ? selectedGenres.isEmpty() : selectedGenres.contains(genreId);
+    }
+
+    private void toggleGenre(long genreId) {
+        if (genreId == ALL_GENRES) {
+            if (selectedGenres.isEmpty()) {
+                return;
+            }
+            selectedGenres.clear();
+        } else if (!selectedGenres.remove(genreId)) {
+            selectedGenres.add(genreId);
+        }
+        for (int i = 0; i < browseGenreRow.getChildCount(); i++) {
+            View chip = browseGenreRow.getChildAt(i);
+            chip.setSelected(isGenreChipSelected((long) chip.getTag()));
+        }
+        applyBrowseFilter();
+    }
+
+    /** Reloads the grid from the top for the current search text and genre. */
+    private void applyBrowseFilter() {
+        browsePosition = 0;
+        browseOffset = 0;
+        searchResults = null;
+        if (filtering()) {
+            runSearch();
+        } else {
+            searchGeneration++;
+            showBrowseMovies();
+        }
+    }
+
+    private String noResultsMessage() {
+        if (browseQuery.isEmpty()) {
+            return getString(R.string.filter_empty);
+        }
+        boolean onlyText = selectedGenres.isEmpty() && fromYear == null && toYear == null;
+        return getString(onlyText ? R.string.search_empty : R.string.search_empty_filtered, browseQuery);
+    }
+
+    /** A year counts once all four digits are typed; anything else means no limit. */
+    private static Integer parseYear(String text) {
+        return text.length() == 4 ? Integer.valueOf(text) : null;
+    }
+
+    private void setupYearField(EditText field, Integer year, boolean isFromYear) {
+        field.setText(year == null ? "" : year.toString());
+        field.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                Integer typed = parseYear(text.toString());
+                if (java.util.Objects.equals(typed, isFromYear ? fromYear : toYear)) {
+                    return;
+                }
+                if (isFromYear) {
+                    fromYear = typed;
+                } else {
+                    toYear = typed;
+                }
+                applyBrowseFilter();
+            }
+        });
+    }
+
     private void setupBrowseSearch() {
+        setupYearField(browseFromYear, fromYear, true);
+        setupYearField(browseToYear, toYear, false);
         browseSearch.setText(browseQuery);
         browseSearchClear.setVisibility(browseQuery.isEmpty() ? View.GONE : View.VISIBLE);
         browseSearchClear.setOnClickListener(view -> browseSearch.setText(""));
@@ -509,24 +650,21 @@ public final class MainActivity extends Activity {
                     return;
                 }
                 browseQuery = query;
-                browsePosition = 0;
-                browseOffset = 0;
-                searchResults = null;
-                if (query.isEmpty()) {
-                    searchGeneration++;
-                    showBrowseMovies();
-                } else {
-                    runSearch();
-                }
+                applyBrowseFilter();
             }
         });
     }
 
-    /** Searches for browseQuery in the background; only the latest search is shown. */
+    /** Runs the current search text and genre in the background; only the latest search is shown. */
     private void runSearch() {
         int generation = ++searchGeneration;
         String query = browseQuery;
-        screenTasks.run(() -> catalog.search(query), movies -> showSearchResults(generation, movies),
+        List<Long> genres = new ArrayList<>(selectedGenres);
+        // If the years were typed the wrong way round, search the range between them anyway.
+        boolean swapped = fromYear != null && toYear != null && fromYear > toYear;
+        Integer from = swapped ? toYear : fromYear;
+        Integer to = swapped ? fromYear : toYear;
+        screenTasks.run(() -> catalog.search(query, genres, from, to), movies -> showSearchResults(generation, movies),
                 () -> showSearchResults(generation, new ArrayList<>()));
     }
 
@@ -540,9 +678,9 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** Fills the grid with the search results, or the whole catalog when the search box is empty. */
+    /** Fills the grid with the search results, or the whole catalog when nothing is being filtered. */
     private void showBrowseMovies() {
-        List<Movie> movies = browseQuery.isEmpty() ? browseMovies : searchResults;
+        List<Movie> movies = filtering() ? searchResults : browseMovies;
         if (movies == null) {
             return; // A search is running; keep the current films until it finishes.
         }
@@ -552,7 +690,7 @@ public final class MainActivity extends Activity {
         }
         int count = movies.size();
         browseCount.setText(getResources().getQuantityString(R.plurals.film_count, count, count));
-        browseNoResults.setText(getString(R.string.search_empty, browseQuery));
+        browseNoResults.setText(noResultsMessage());
         browseNoResults.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
         browseGrid.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
         if (count > 0) {

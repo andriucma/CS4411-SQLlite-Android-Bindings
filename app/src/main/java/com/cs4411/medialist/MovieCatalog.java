@@ -11,6 +11,7 @@ import com.cs4411.medialist.database.DatabaseHelper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -39,6 +40,8 @@ final class MovieCatalog {
             );
         }
     }
+
+    record Genre(long id, String name) {}
 
     record HomeSelection(List<Movie> featured, List<Movie> popular, String genre, List<Movie> spotlight) {}
 
@@ -87,23 +90,55 @@ final class MovieCatalog {
         return readMovies("ORDER BY popularity DESC, id", null);
     }
 
+    /** The genres that have at least one movie, in alphabetical order. */
+    List<Genre> allGenres() {
+        List<Genre> genres = new ArrayList<>();
+        try (Cursor cursor = database().rawQuery(
+                "SELECT id, name FROM genres WHERE EXISTS "
+                        + "(SELECT 1 FROM movie_genres WHERE genre_id = genres.id) ORDER BY name", null)) {
+            while (cursor.moveToNext()) {
+                genres.add(new Genre(cursor.getLong(0), cursor.getString(1)));
+            }
+        }
+        return genres;
+    }
+
     /**
-     * Finds movies whose title contains every word of the text, in any order.
+     * Finds movies whose title contains every word of the text, in any order,
+     * that belong to every one of the genres (pass an empty collection for any genre),
+     * and that were released from fromYear to toYear inclusive (pass null for no limit).
+     * A year limit leaves out movies whose release year is unknown.
      * Titles that start with the text come first, then the most popular.
      */
-    List<Movie> search(String text) {
+    List<Movie> search(String text, Collection<Long> genreIds, Integer fromYear, Integer toYear) {
         String trimmed = text.trim();
-        if (trimmed.isEmpty()) {
-            return allMovies();
-        }
         StringBuilder query = new StringBuilder("WHERE 1");
         List<String> args = new ArrayList<>();
-        for (String word : trimmed.split("\\s+")) {
-            query.append(" AND title LIKE ? ESCAPE '\\'");
-            args.add("%" + escapeLike(word) + "%");
+        if (!trimmed.isEmpty()) {
+            for (String word : trimmed.split("\\s+")) {
+                query.append(" AND title LIKE ? ESCAPE '\\'");
+                args.add("%" + escapeLike(word) + "%");
+            }
         }
-        query.append(" ORDER BY title LIKE ? ESCAPE '\\' DESC, popularity DESC, id");
-        args.add(escapeLike(trimmed) + "%");
+        for (long genreId : genreIds) {
+            query.append(" AND EXISTS (SELECT 1 FROM movie_genres "
+                    + "WHERE movie_id = movies.id AND genre_id = ?)");
+            args.add(Long.toString(genreId));
+        }
+        if (fromYear != null) {
+            query.append(" AND release_year >= ?");
+            args.add(fromYear.toString());
+        }
+        if (toYear != null) {
+            query.append(" AND release_year <= ?");
+            args.add(toYear.toString());
+        }
+        query.append(" ORDER BY ");
+        if (!trimmed.isEmpty()) {
+            query.append("title LIKE ? ESCAPE '\\' DESC, ");
+            args.add(escapeLike(trimmed) + "%");
+        }
+        query.append("popularity DESC, id");
         return readMovies(query.toString(), args.toArray(new String[0]));
     }
 

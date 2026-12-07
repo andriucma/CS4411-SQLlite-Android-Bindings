@@ -26,6 +26,11 @@
     <string name="search_hint">Search films by title</string>
     <string name="clear_search">Clear search</string>
     <string name="search_empty">No films match “%1$s”.</string>
+    <string name="search_empty_filtered">No films match “%1$s” with these filters.</string>
+    <string name="filter_empty">No films match these filters.</string>
+    <string name="from_year">From year</string>
+    <string name="to_year">To year</string>
+    <string name="all_genres">All genres</string>
     <string name="film_details">Film details</string>
     <string name="about_film">Synopsis</string>
     <string name="unknown_year">Release year unavailable</string>
