@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Genre query formulations and the reverse index.}
+\label{tab:genre_queries}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrr}
+\toprule
+Workload & Method & Original (ms) & Reverse (ms) \\
+\midrule
+Action & EXISTS & 20.437 $\pm$ 1.740 & 11.270 $\pm$ 0.701 \\
+ & JOIN & 12.831 $\pm$ 1.656 & 8.963 $\pm$ 1.005 \\
+ & IN & 12.389 $\pm$ 0.834 & 9.137 $\pm$ 1.313 \\
+Action + Thriller & EXISTS & 6.904 $\pm$ 0.878 & 7.580 $\pm$ 1.433 \\
+ & JOIN & 7.292 $\pm$ 0.345 & 4.551 $\pm$ 0.538 \\
+ & IN & 8.600 $\pm$ 0.592 & 4.999 $\pm$ 0.458 \\
+Genres + year & EXISTS & 4.008 $\pm$ 1.538 & 2.802 $\pm$ 0.191 \\
+ & JOIN & 5.454 $\pm$ 0.913 & 2.108 $\pm$ 0.219 \\
+ & IN & 6.483 $\pm$ 0.454 & 3.122 $\pm$ 0.893 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Mean $\pm$ sample SD; $n=5$ timed executions per combination. All formulations returned the same ordered records in the instrumented test.\par}
+\end{table}

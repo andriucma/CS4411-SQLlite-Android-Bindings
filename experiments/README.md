@@ -76,7 +76,7 @@ To run only the original functional tests (without benchmarks):
 | `figures/report/fig05_reclamation.pdf` | File space before deletion, after deletion, and after VACUUM for 100,000 initial rows and 4 KiB pages |
 | `figures/report/vacuum_runtime.pdf` | VACUUM timings by initial workload and page size |
 
-The report set uses measured results throughout. Table 3 covers completion before commit and the values observed by each concurrency probe. Table 4 covers space reclamation across all nine configurations. The standalone figures in `figures/` include a database-file-size chart and separate journal-mode charts for individual and batched transactions. Use the PNGs for slides.
+These figures summarize measured results from Experiments 1–4. Table 3 covers completion before commit and the values observed by each concurrency probe. Table 4 covers space reclamation across all nine configurations. The standalone figures in `figures/` include a database-file-size chart and separate journal-mode charts for individual and batched transactions. Use the PNGs for slides.
 
 ### LaTeX integration
 
@@ -84,3 +84,54 @@ The report set uses measured results throughout. Table 3 covers completion befor
 2. Add `\usepackage{graphicx}` and `\usepackage{booktabs}` to the main preamble.
 3. Insert `\input{report/figures}` and `\input{report/tables}`, or include individual files from `report/figures/` and `report/tables/` next to the relevant discussion. Refer to existing labels with `\ref{...}`.
 4. From the `experiments/` directory, run `latexmk -pdf preview.tex` to compile the A4 preview. With pdfLaTeX alone, run `pdflatex preview.tex` twice to resolve references.
+
+## Extension: query optimization experiments 5–7
+
+The original sections above describe experiments 1–4 and their unchanged figures, tables and reproduction commands. This extension adds the ten original uploaded files (seven CSVs and three metadata logs) in `results/`, for **702 new measurement rows and 189 query plan rows**. Combined with the original 81 observations, the package contains 783 measurement rows across seven experiments.
+
+Run the query plotting workflow from the extracted `experiments` directory:
+
+```bash
+python analysis/analyze_query_experiments.py --figures
+latexmk -pdf preview.tex
+```
+
+The plotting command validates the raw measurements and plans and regenerates only the seven query figures and their LaTeX environments. Each figure is available as a vector PDF and a 450 dpi PNG under `figures/report/`. Without the flag, the analysis command verifies the data and regenerates the eight CSV summaries and four LaTeX tables. Experiment 7 query variability is computed across three independent build means. Each build mean uses three timed executions. `query_findings.md` documents the methods, findings and limitations. `analysis/query_validation_output.txt` records the original validation.
+
+| New figure | Finding |
+| --- | --- |
+| `query_search_relative` | Mean latency relative to the no-secondary-index baseline for five search workloads |
+| `query_search_top80` | Top-80 latency in the original catalog across all six configurations |
+| `query_genre_formulations` | EXISTS, JOIN and IN with original indexes and with the reverse genre index |
+| `query_scalability_top80` | Top-80 latency across reconstructed catalog sizes and index sets |
+| `query_scalability_other` | Relative latency for title substring, year range, Action and combined filters |
+| `query_index_storage` | File size by index set at 100,000 initial movies |
+| `query_index_timing` | Separate index-creation and additional-insert timings at 100,000 initial movies |
+
+Use `\input{report/query_figures}` and `\input{report/query_tables}`, or place the individual environments next to the relevant discussion. Keep the original `report/figures` and `report/tables` includes for experiments 1–4 and preserve the directory paths when uploading to Overleaf. The combined `preview.pdf` also includes Experiment 8. `query_tables_preview.tex` and its compiled PDF provide a table-only view of experiments 5–7.
+
+The three Java benchmark classes are already in the working branch: `SearchIndexExperimentTest`, `GenreQueryExperimentTest`, `IndexScalabilityExperimentTest`. Do not replace the baseline catalog asset or duplicate Java files into this companion analysis folder. To reproduce the new measurements from the repository root with the emulator running, run `powershell -ExecutionPolicy Bypass -File experiments/rerun_query_experiments.ps1`. This writes only to a new timestamped evidence directory, retaining the original observations. Expected counts are 180/36, 90/18 and 405/27/135 (timings/costs/plans as applicable).
+
+## Extension: application optimization and validation (Experiment 8)
+
+The consolidated package contains **eight experiments, 943 measurement rows and 205 recorded query plans**. Experiment 8 adds 160 SQL timings and 16 plans. Its benchmark compares the original catalog queries with a configuration that combines two secondary indexes and JOIN-based genre filtering. The ten timed repetitions for a configuration come from a single pair of database copies.
+
+From the `experiments/` directory, run:
+
+```bash
+python analysis/analyze_catalog_optimization.py
+python analysis/catalog_publication.py
+latexmk -pdf preview.tex
+```
+
+The first command verifies the Experiment 8 inputs and regenerates its shipped CSV summaries, tables and validation log. The plotting command uses the verified summaries and recorded plans and writes only the Experiment 8 figure files and their LaTeX environments, as vector PDFs and 450 dpi PNGs. It also checks that the recorded ACTION plans match the schematic.
+
+| Report figure under `figures/report/` | Finding |
+| --- | --- |
+| `catalog_latency_reduction` | Change in mean SQL latency across all eight workloads |
+| `catalog_storage_tradeoff` | Main catalog file size and its increase after adding both indexes |
+| `catalog_action_query_plan` | Schematic of the recorded single-genre ACTION plans, including both sorts |
+
+Use `\input{report/catalog_figures}` and `\input{report/catalog_tables}` for Experiment 8, or place the individual figure and table environments beside the relevant discussion. `preview.pdf` is the combined A4 preview. `catalog_preview.pdf` is the supplied Experiment 8 table-only preview.
+
+See `catalog_findings.md` for interpretation and `README_catalog_optimization.md` for the original supplement and Android reproduction details. `catalog_functional_test_evidence.txt` records the supplied 14/14 instrumentation result. Manual UI regression is unconfirmed.
