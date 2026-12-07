@@ -366,7 +366,7 @@ public final class DatabaseTest {
         );
 
         assertEquals(
-                2L,
+                3L,
                 DatabaseUtils.longForQuery(
                         db, "PRAGMA user_version", null)
         );
