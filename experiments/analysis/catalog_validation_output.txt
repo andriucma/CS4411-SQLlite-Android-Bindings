@@ -1,5 +1,0 @@
-PASS: 160 distinct timing rows; 16 distinct query plans; all expected result counts match.
-PASS: expected query-plan transitions confirmed.
-SQLite 3.44.3; 9825 movies; 3 warmups; 10 trials.
-Storage: 3485696 -> 3964928 bytes (+479232 bytes; +13.7485%).
-Automated functional test counts: reported terminal evidence, not independently rerun.

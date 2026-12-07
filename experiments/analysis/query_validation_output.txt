@@ -1,4 +1,0 @@
-Validated experiments 5–7: 180 search timings, 90 genre timings, 405 scale timings, 27 build summaries; 189 plans.
-All expected combinations and result counts verified. Targeted and all-five plans match in all 15 size/workload pairs.
-Experiment 7 SD calculated across three build means; no pseudoreplication of within-build observations.
-Wrote 8 CSV summaries and 4 LaTeX tables.
