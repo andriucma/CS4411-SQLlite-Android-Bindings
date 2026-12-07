@@ -1,0 +1,5 @@
+﻿GENREMETA,sqlite_version,3.44.3
+GENREMETA,movies,9825
+GENREMETA,movie_genres,26420
+GENREMETA,warmups,2
+GENREMETA,trials,5
