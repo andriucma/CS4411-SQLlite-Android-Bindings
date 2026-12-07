@@ -64,9 +64,6 @@ def main():
         'Release-year index & Not adopted & Mixed results for year filters.',
         'Standalone popularity index & Not adopted & Mixed results across workloads.'
     ],'Decisions are based on the tested catalog workloads; they do not establish a universally optimal index set.')
-    table('table11_catalog_validation.tex','Automated validation of catalog optimization.','tab:catalog_optimization_validation',r'p{0.65\linewidth}r','Test category & Passed',[
-        'Original backend regression tests & 10/10', 'Fresh database initialization & 1/1', 'Schema migration (versions 1 and 2 to 3) & 2/2', 'Search equivalence (19 scenarios within one test) & 1/1', '\\midrule\n\\textbf{Total} & \\textbf{14/14}'
-    ],'Source: recorded Android instrumentation test output (BUILD SUCCESSFUL); counts are not derived from the performance CSV. Tests were not independently rerun. Manual UI validation has not been confirmed.')
     msg=f'PASS: {len(data)} distinct timing rows; {len(plans)} distinct query plans; all expected result counts match.\nPASS: expected query-plan transitions confirmed.\nSQLite {meta["sqlite_version"]}; {meta["movies"]} movies; {meta["warmups"]} warmups; {meta["trials"]} trials.\nStorage: {a} -> {b} bytes (+{b-a} bytes; +{100*(b-a)/a:.4f}%).\nAutomated functional test counts: reported terminal evidence, not independently rerun.\n'
     (ROOT/'analysis'/'catalog_validation_output.txt').write_text(msg,encoding='utf-8'); print(msg,end='')
 
