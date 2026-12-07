@@ -1,4 +1,4 @@
-"""Validate and summarize Experiment 8. Python 3.9+, standard library only."""
+﻿"""Validate and summarize Experiment 8. Python 3.9+, standard library only."""
 import csv
 import math
 import statistics as stats
@@ -64,7 +64,7 @@ def main():
         'Release-year index & Not adopted & Mixed results for year filters.',
         'Standalone popularity index & Not adopted & Mixed results across workloads.'
     ],'Decisions are based on the tested catalog workloads; they do not establish a universally optimal index set.')
-    msg=f'PASS: {len(data)} distinct timing rows; {len(plans)} distinct query plans; all expected result counts match.\nPASS: expected query-plan transitions confirmed.\nSQLite {meta["sqlite_version"]}; {meta["movies"]} movies; {meta["warmups"]} warmups; {meta["trials"]} trials.\nStorage: {a} -> {b} bytes (+{b-a} bytes; +{100*(b-a)/a:.4f}%).\nAutomated functional test counts: reported terminal evidence, not independently rerun.\n'
+    msg=f'PASS: {len(data)} distinct timing rows; {len(plans)} distinct query plans; all expected result counts match.\nPASS: expected query-plan transitions confirmed.\nSQLite {meta["sqlite_version"]}; {meta["movies"]} movies; {meta["warmups"]} warmups; {meta["trials"]} trials.\nStorage: {a} -> {b} bytes (+{b-a} bytes; +{100*(b-a)/a:.4f}%).\nFunctional test counts taken from the recorded test output; tests were not rerun.\n'
     (ROOT/'analysis'/'catalog_validation_output.txt').write_text(msg,encoding='utf-8'); print(msg,end='')
 
 if __name__=='__main__': main()

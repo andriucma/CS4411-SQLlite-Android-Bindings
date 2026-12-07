@@ -1,9 +1,9 @@
-This file is a summary/excerpt, not an original JUnit XML or a complete Gradle transcript.
+﻿This file is a summary/excerpt, not an original JUnit XML or a complete Gradle transcript.
 
 Command:
 .\gradlew.bat :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=com.cs4411.medialist.database.DatabaseTest,com.cs4411.medialist.database.CatalogMigrationTest,com.cs4411.medialist.CatalogOptimizationTest#searchMatchesOriginalOnInstalledCatalog" "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" --max-workers=4 --console=plain
 
-Relevant supplied output:
+Test output:
 Starting 14 tests on Pixel_7_API_36(AVD) - 16
 Pixel_7_API_36(AVD) - 16 Tests 2/14 completed. (0 skipped) (0 failed)
 Pixel_7_API_36(AVD) - 16 Tests 4/14 completed. (0 skipped) (0 failed)
